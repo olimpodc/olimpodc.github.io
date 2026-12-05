@@ -16,8 +16,8 @@ Este documento registra a arquitetura front-end, as funcionalidades interativas 
 - **`js/`**:
   - `lore-data.js`: Configurações de API do servidor Discord, cargos do Conselho Supremo (com descrições e bênçãos), cargos de Ascensão e os 8 Decretos do Olimpo.
   - `discord-api.js`: Consulta paralela ao Widget Oficial (`widget.json`) e à API de Convite (`with_counts=true`) para exibir membros online, total exato de membros do servidor, canais de voz ativos e lista de guerreiros conectados, com contadores numéricos animados.
-  - `effects.js`: Sistema de partículas em `<canvas>` com reação ao cursor em dispositivos desktop, otimização automática para telas *touch* e efeitos sonoros via Web Audio API.
-  - `main.js`: Orquestração de tema Zeus/Hades, som, menu mobile acessível, interação nos cards dos Deuses Soberanos com Oráculo dinâmico e selo de juramento persistente em `localStorage`.
+  - `effects.js`: Sistema de partículas em `<canvas>` com reação ao cursor em dispositivos desktop, otimização automática para telas *touch* e efeito visual de clarão de relâmpago (`triggerLightningFlash`) sem efeitos sonoros.
+  - `main.js`: Orquestração de tema Zeus/Hades, menu mobile acessível, interação nos cards dos Deuses Soberanos com modal flutuante de bênção e selo de juramento persistente em `localStorage`.
 
 ---
 
@@ -47,6 +47,6 @@ Este documento registra a arquitetura front-end, as funcionalidades interativas 
 ## 3. Responsividade Mobile (`320px+`)
 
 - **Navbar sem conflito de `backdrop-filter`**: O desfoque de vidro da barra superior é aplicado via pseudo-elemento `.navbar::before`, impedindo que navegadores mobile (Chrome Android / Safari iOS) confinem o menu `position: fixed` dentro dos `66px` do cabeçalho.
-- **Cabeçalho compacto em celulares (`<= 560px`)**: Mantém brasão, título truncável com segurança, alternador de domínio, controle de som e botão hambúrguer alinhados sem estourar a largura, movendo o botão principal de entrada no Discord para o menu expansível (com fechamento ao tocar fora ou pressionar `Esc`).
+- **Cabeçalho limpo e proporcional**: Exibe exclusivamente o título tipográfico **MONTE OLIMPO** em gradiente dourado clássico (sem brasão ou ícones ao lado e sem botão de som), mantendo alternador de domínio e menu hambúrguer perfeitamente encaixados em qualquer largura de tela, movendo o botão principal de entrada no Discord para o menu expansível em celulares (`<= 560px`).
 - **Prevenção de quebra em CSS Grid**: Aplicação de `min-width: 0` em todos os cards e painéis de grid (`.live-panel`, `.widget-frame-card`, `.role-card`, `.decree-card`, `.channel-pill`) para impedir que textos com `ellipsis` ou o `iframe` do Discord expandam a largura do *viewport*.
 - **Botões e Controles Empilhados**: Grupos de CTA (`.hero-cta`, `.oath-actions`, `.live-actions`) ocupam `100%` da largura útil em telas pequenas, com espaçamento ergonômico para toque.

@@ -54,6 +54,27 @@
   color: var(--gold-200);
 }
 
+.navbar-brand {
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 2vw, 1.34rem);
+  font-weight: 900;
+  letter-spacing: 0.11em;
+  line-height: 1;
+}
+
+.navbar-brand .brand-title {
+  background: linear-gradient(180deg, #fffdf5 0%, var(--gold-200) 48%, var(--gold-400) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 14px rgba(245, 184, 46, 0.22));
+  transition: filter 0.25s ease;
+}
+
+.navbar-brand:hover .brand-title {
+  filter: drop-shadow(0 2px 20px rgba(245, 184, 46, 0.42));
+}
+
 .brand-title {
   white-space: nowrap;
   overflow: hidden;
@@ -870,6 +891,11 @@
     gap: 0.5rem;
   }
 
+  .navbar-brand {
+    font-size: clamp(1rem, 4.8vw, 1.16rem);
+    letter-spacing: 0.08em;
+  }
+
   .brand-emblem {
     width: 36px;
     height: 36px;
@@ -1075,6 +1101,11 @@
 @media (max-width: 360px) {
   .brand {
     font-size: 0.78rem;
+  }
+
+  .navbar-brand {
+    font-size: 0.94rem;
+    letter-spacing: 0.06em;
   }
 
   .hero-stats {

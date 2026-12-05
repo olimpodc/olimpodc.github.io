@@ -5,101 +5,6 @@
 (() => {
   window.Olimpo = window.Olimpo || {};
 
-  const SOUND_KEY = 'olimpo-sound';
-  let audioCtx = null;
-
-  function isSoundEnabled() {
-    try {
-      return localStorage.getItem(SOUND_KEY) !== 'off';
-    } catch {
-      return true;
-    }
-  }
-
-  function setSoundEnabled(enabled) {
-    try {
-      localStorage.setItem(SOUND_KEY, enabled ? 'on' : 'off');
-    } catch {
-      /* Ignora indisponibilidade de storage */
-    }
-  }
-
-  function getAudioContext() {
-    if (!isSoundEnabled()) return null;
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return null;
-    if (!audioCtx) {
-      audioCtx = new AudioCtx();
-    }
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(() => {});
-    }
-    return audioCtx;
-  }
-
-  function playThunder() {
-    const ctx = getAudioContext();
-    if (!ctx) return;
-
-    const now = ctx.currentTime;
-
-    // Impacto grave (sub-drop)
-    const osc = ctx.createOscillator();
-    const oscGain = ctx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(110, now);
-    osc.frequency.exponentialRampToValueAtTime(34, now + 0.75);
-    oscGain.gain.setValueAtTime(0.28, now);
-    oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
-    osc.connect(oscGain).connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.9);
-
-    // Trovão atmosférico com ruído filtrado
-    const duration = 1.15;
-    const sampleCount = Math.floor(ctx.sampleRate * duration);
-    const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < sampleCount; i++) {
-      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / sampleCount, 1.8);
-    }
-
-    const noise = ctx.createBufferSource();
-    noise.buffer = buffer;
-
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(920, now);
-    filter.frequency.exponentialRampToValueAtTime(140, now + duration);
-
-    const noiseGain = ctx.createGain();
-    noiseGain.gain.setValueAtTime(0.22, now);
-    noiseGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
-    noise.connect(filter).connect(noiseGain).connect(ctx.destination);
-    noise.start(now);
-  }
-
-  function playChime() {
-    const ctx = getAudioContext();
-    if (!ctx) return;
-
-    const now = ctx.currentTime;
-    const notes = [523.25, 659.25, 783.99];
-    notes.forEach((freq, idx) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      const start = now + idx * 0.055;
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, start);
-      gain.gain.setValueAtTime(0.06, start);
-      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.35);
-      osc.connect(gain).connect(ctx.destination);
-      osc.start(start);
-      osc.stop(start + 0.38);
-    });
-  }
-
   function initScrollReveal() {
     const items = document.querySelectorAll('.reveal');
     if (!items.length) return;
@@ -257,11 +162,7 @@
     overlay.classList.add('is-striking');
   }
 
-  window.Olimpo.playThunder = playThunder;
-  window.Olimpo.playChime = playChime;
   window.Olimpo.triggerLightningFlash = triggerLightningFlash;
-  window.Olimpo.isSoundEnabled = isSoundEnabled;
-  window.Olimpo.setSoundEnabled = setSoundEnabled;
 
   window.Olimpo.initEffects = function initEffects() {
     initScrollReveal();

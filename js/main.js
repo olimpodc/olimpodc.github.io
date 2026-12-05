@@ -11,11 +11,7 @@
     initDiscordWidget,
     initEffects,
     animateNumericElement,
-    playThunder,
-    playChime,
     triggerLightningFlash,
-    isSoundEnabled,
-    setSoundEnabled,
   } = window.Olimpo;
 
   const DOMAIN_KEY = 'olimpo-domain';
@@ -165,7 +161,7 @@
     window.dispatchEvent(new CustomEvent('olimpo:domainchange', { detail: { domain } }));
   }
 
-  function initDomainAndSound() {
+  function initDomain() {
     let savedDomain = 'zeus';
     try {
       savedDomain = localStorage.getItem(DOMAIN_KEY) === 'hades' ? 'hades' : 'zeus';
@@ -186,28 +182,7 @@
         }
         applyDomain(next);
         if (triggerLightningFlash) triggerLightningFlash();
-        if (playChime) playChime();
         showToast(next === 'hades' ? '🔱 Domínio de Hades ativado!' : '⚡ Domínio de Zeus restaurado!');
-      });
-    }
-
-    const soundBtn = document.getElementById('sound-toggle-btn');
-    const updateSoundUI = (enabled) => {
-      if (!soundBtn) return;
-      const iconEl = soundBtn.querySelector('[data-sound-icon]');
-      if (iconEl) iconEl.textContent = enabled ? '🔊' : '🔇';
-      soundBtn.classList.toggle('is-muted', !enabled);
-      soundBtn.setAttribute('aria-pressed', String(enabled));
-    };
-
-    if (soundBtn && isSoundEnabled && setSoundEnabled) {
-      updateSoundUI(isSoundEnabled());
-      soundBtn.addEventListener('click', () => {
-        const next = !isSoundEnabled();
-        setSoundEnabled(next);
-        updateSoundUI(next);
-        if (next && playChime) playChime();
-        showToast(next ? '🔊 Efeitos sonoros ativados' : '🔇 Efeitos sonoros silenciados');
       });
     }
   }
@@ -402,7 +377,6 @@
             /* Ignora indisponibilidade de storage */
           }
           if (triggerLightningFlash) triggerLightningFlash();
-          if (playThunder) playThunder();
           showToast('⚔️ Honra, Glória e Lealdade! Bem-vindo aos Espartanos.');
         }
       };
@@ -440,7 +414,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    initDomainAndSound();
+    initDomain();
     initNavbar();
     initCommunityLinks();
     initHeroCounters();

@@ -196,12 +196,6 @@
   box-shadow: var(--glow-gold);
 }
 
-.nav-icon-btn.is-muted {
-  opacity: 0.65;
-  color: var(--text-muted);
-  border-color: rgba(255, 255, 255, 0.14);
-}
-
 /* Botão Voltar ao Topo */
 .back-to-top {
   position: fixed;
