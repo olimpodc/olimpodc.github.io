@@ -7,7 +7,8 @@ Site estático oficial do servidor **Monte Olimpo ⚡** no Discord, construído 
 - `index.html` — Página principal com Hero, Panteão & Ascensão, Decretos do Monte Olimpo e Arena Ao Vivo.
 - `css/` — Estilos modulares (`tokens.css`, `base.css`, `components.css`, `sections.css`, `animations.css`) com alternância de tema Zeus ⚡ / Hades 🔱.
 - `js/` — Lógica modular no namespace `window.Olimpo` (`lore-data.js`, `discord-api.js`, `effects.js`, `main.js`).
-- `assets/` — Brasões Zeus e Hades (`img/brasao-zeus.jpg`, `img/brasao-hades.jpg`), favicons e padrão grego (`svg/`).
+- `assets/` — Brasões Zeus e Hades (`img/brasao-zeus.jpg`, `img/brasao-hades.jpg`), banner social Open Graph (`img/og-banner.jpg` em `1200×630`), favicons e padrão grego (`svg/`).
+- `docs/` — Documentação técnica das funcionalidades e responsividade (`docs/evolucao-site-e-mobile.md`).
 - `.nojekyll` — Garante que o GitHub Pages publique todos os arquivos estáticos diretamente.
 
 ## Integrações Discord Configuradas

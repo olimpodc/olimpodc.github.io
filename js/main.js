@@ -63,6 +63,12 @@
     }
 
     if (toggle && navLinks) {
+      const closeMobileMenu = () => {
+        navLinks.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.textContent = '☰';
+      };
+
       toggle.addEventListener('click', () => {
         const isOpen = navLinks.classList.toggle('is-open');
         toggle.setAttribute('aria-expanded', String(isOpen));
@@ -70,11 +76,21 @@
       });
 
       navLinks.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-          navLinks.classList.remove('is-open');
-          toggle.setAttribute('aria-expanded', 'false');
-          toggle.textContent = '☰';
-        });
+        link.addEventListener('click', closeMobileMenu);
+      });
+
+      document.addEventListener('click', (event) => {
+        if (!navLinks.classList.contains('is-open')) return;
+        if (navbar && !navbar.contains(event.target)) {
+          closeMobileMenu();
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && navLinks.classList.contains('is-open')) {
+          closeMobileMenu();
+          toggle.focus();
+        }
       });
     }
 
@@ -256,11 +272,16 @@
           oracleEl.style.setProperty('--oracle-accent', role.color);
           oracleTitle.textContent = `${role.icon} Bênção de ${role.name}`;
           oracleQuote.textContent = role.blessing || role.description;
+          if (withEffects) {
+            oracleEl.classList.remove('is-refreshing');
+            void oracleEl.offsetWidth;
+            oracleEl.classList.add('is-refreshing');
+          }
         }
 
         if (withEffects) {
+          if (triggerLightningFlash) triggerLightningFlash(role.id);
           if (role.id === 'zeus' || role.id === 'hades') {
-            if (triggerLightningFlash) triggerLightningFlash();
             if (playThunder) playThunder();
           } else if (playChime) {
             playChime();

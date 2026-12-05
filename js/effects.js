@@ -136,7 +136,8 @@
 
     let width = 0;
     let height = 0;
-    const emberCount = 54;
+    const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const emberCount = window.innerWidth < 768 ? 28 : 54;
     const embers = [];
     const pointer = { x: null, y: null, active: false };
 
@@ -164,18 +165,20 @@
     }
 
     window.addEventListener('resize', resize, { passive: true });
-    window.addEventListener(
-      'mousemove',
-      (event) => {
-        pointer.x = event.clientX;
-        pointer.y = event.clientY;
-        pointer.active = true;
-      },
-      { passive: true }
-    );
-    window.addEventListener('mouseleave', () => {
-      pointer.active = false;
-    });
+    if (hasFinePointer) {
+      window.addEventListener(
+        'mousemove',
+        (event) => {
+          pointer.x = event.clientX;
+          pointer.y = event.clientY;
+          pointer.active = true;
+        },
+        { passive: true }
+      );
+      window.addEventListener('mouseleave', () => {
+        pointer.active = false;
+      });
+    }
 
     function tick() {
       ctx.clearRect(0, 0, width, height);
@@ -229,7 +232,7 @@
     requestAnimationFrame(tick);
   }
 
-  function triggerLightningFlash() {
+  function triggerLightningFlash(tone = '') {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
@@ -240,6 +243,12 @@
       overlay.className = 'lightning-flash';
       overlay.setAttribute('aria-hidden', 'true');
       document.body.appendChild(overlay);
+    }
+
+    if (tone) {
+      overlay.setAttribute('data-flash-tone', tone);
+    } else {
+      overlay.removeAttribute('data-flash-tone');
     }
 
     overlay.classList.remove('is-striking');

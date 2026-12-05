@@ -13,6 +13,11 @@
   }
 
   function animateNumericElement(el, targetValue, suffix = '') {
+    if (el._animFrameId) {
+      cancelAnimationFrame(el._animFrameId);
+      el._animFrameId = null;
+    }
+
     const target = Number(targetValue);
     if (!Number.isFinite(target)) {
       el.textContent = `${targetValue}${suffix}`;
@@ -38,11 +43,13 @@
       const value = Math.round(start + (target - start) * eased);
       el.textContent = `${value}${suffix}`;
       if (progress < 1) {
-        requestAnimationFrame(step);
+        el._animFrameId = requestAnimationFrame(step);
+      } else {
+        el._animFrameId = null;
       }
     }
 
-    requestAnimationFrame(step);
+    el._animFrameId = requestAnimationFrame(step);
   }
 
   function updateOnlineCounters(count) {

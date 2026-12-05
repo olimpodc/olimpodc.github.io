@@ -16,6 +16,8 @@ html {
   background-color: var(--bg-void);
   color: var(--text-ivory);
   font-size: 16px;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -28,6 +30,7 @@ body {
   color: var(--text-ivory);
   line-height: 1.65;
   overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   transition: background 0.45s ease;
@@ -88,7 +91,7 @@ select {
 
 .section {
   position: relative;
-  padding-block: clamp(4.5rem, 8vw, 7rem);
+  padding-block: clamp(3.25rem, 8vw, 7rem);
   z-index: 2;
 }
 
@@ -96,18 +99,21 @@ select {
   text-align: center;
   max-width: 760px;
   margin-inline: auto;
-  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+  margin-bottom: clamp(2rem, 5vw, 3.75rem);
 }
 
 .section-eyebrow {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.55rem;
+  max-width: 100%;
   font-family: var(--font-heading);
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
+  text-align: center;
   color: var(--gold-300);
   padding: 0.42rem 1rem;
   border-radius: 999px;
@@ -170,4 +176,20 @@ select {
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   border: 0;
+}
+
+@media (max-width: 560px) {
+  .container {
+    width: min(100% - 1.5rem, var(--container-max));
+  }
+
+  .section-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.11em;
+    padding: 0.36rem 0.8rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.5rem, 6.4vw, 2rem);
+  }
 }
