@@ -1,0 +1,36 @@
+# Monte Olimpo ⚡ — Site Oficial
+
+Site estático oficial do servidor **Monte Olimpo ⚡** no Discord, construído em **HTML5 + CSS3 + JavaScript Vanilla** (sem necessidade de build, compatível tanto direto via `file://` quanto no **GitHub Pages**).
+
+## Estrutura do Projeto
+
+- `index.html` — Página principal com Hero, Panteão & Ascensão, Decretos do Monte Olimpo e Arena Ao Vivo.
+- `css/` — Estilos modulares (`tokens.css`, `base.css`, `components.css`, `sections.css`, `animations.css`) com alternância de tema Zeus ⚡ / Hades 🔱.
+- `js/` — Lógica modular no namespace `window.Olimpo` (`lore-data.js`, `discord-api.js`, `effects.js`, `main.js`).
+- `assets/` — Brasões Zeus e Hades (`img/brasao-olimpo.jpg`, `img/brasao-hades.jpg`), favicons e padrão grego (`svg/`).
+- `.nojekyll` — Garante que o GitHub Pages publique todos os arquivos estáticos diretamente.
+
+## Integrações Discord Configuradas
+
+- **ID do Servidor:** `758513522216534046`
+- **API Ao Vivo:** `https://discord.com/api/guilds/758513522216534046/widget.json`
+- **Widget Oficial (Dark):** `https://discord.com/widget?id=758513522216534046&theme=dark`
+- **Convite Permanente (Fallback):** `https://discord.gg/9cfdjsh7n3`
+- **Grupo do WhatsApp:** `https://chat.whatsapp.com/Ez5RgbILWZA9J4gGfzuOxn`
+
+## Como Publicar no GitHub Pages
+
+1. Crie o repositório público **`monte-olimpo`** no GitHub (`https://github.com/olimpodc`).
+2. Envie todos os arquivos desta pasta (`C:\dev antigravity\Site Discord`) para a branch `main`:
+   ```bash
+   git init
+   git add .
+   git commit -m "feat: site oficial Monte Olimpo"
+   git branch -M main
+   git remote add origin https://github.com/olimpodc/monte-olimpo.git
+   git push -u origin main
+   ```
+3. No repositório do GitHub, acesse **Settings → Pages**.
+4. Em **Build and deployment → Source**, selecione **Deploy from a branch**.
+5. Escolha a branch **`main`** e a pasta **`/ (root)`**, depois clique em **Save**.
+6. Aguarde ~1 minuto e seu site estará no ar em `https://olimpodc.github.io/monte-olimpo/`.

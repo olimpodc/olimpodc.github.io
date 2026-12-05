@@ -1,0 +1,92 @@
+/* =========================================================
+   MONTE OLIMPO ⚡ — Design Tokens
+   Paleta extraída do brasão oficial + tipografia clássica
+   ========================================================= */
+
+:root {
+  /* Fundos Obsidiana & Mármore Escuro */
+  --bg-void: #07090e;
+  --bg-obsidian: #0c1018;
+  --bg-marble: #121826;
+  --bg-marble-elevated: #182032;
+  --bg-glass: rgba(14, 19, 30, 0.78);
+  --bg-glass-strong: rgba(11, 15, 24, 0.92);
+  --bg-glow-primary: rgba(245, 184, 46, 0.14);
+  --bg-glow-secondary: rgba(88, 101, 242, 0.06);
+  --bg-glow-tertiary: rgba(245, 184, 46, 0.06);
+
+  /* Ouro do Olimpo */
+  --gold-100: #fff4d1;
+  --gold-200: #ffe394;
+  --gold-300: #ffd05b;
+  --gold-400: #f5b82e;
+  --gold-500: #d99414;
+  --gold-600: #a86b0a;
+  --gold-700: #694106;
+
+  /* Texto */
+  --text-ivory: #f5f0e6;
+  --text-soft: #d2cabd;
+  --text-muted: #98938b;
+  --text-dim: #6c6964;
+
+  /* Cores reais dos cargos do servidor */
+  --role-zeus: #f5b82e;
+  --role-hera: #e8437f;
+  --role-hades: #9b6dff;
+  --role-titan: #22c55e;
+  --role-semideus: #38bdf8;
+  --role-espartano: #e2e8f0;
+  --role-discord: #5865f2;
+
+  /* Status Discord */
+  --status-online: #23a55a;
+  --status-idle: #f0b232;
+  --status-dnd: #f23f43;
+  --status-offline: #80848e;
+
+  /* Bordas & Brilhos */
+  --border-subtle: rgba(245, 184, 46, 0.16);
+  --border-gold: rgba(245, 184, 46, 0.42);
+  --border-bright: rgba(255, 216, 117, 0.72);
+  --glow-gold: 0 0 32px rgba(245, 184, 46, 0.22);
+  --glow-gold-strong: 0 0 48px rgba(245, 184, 46, 0.38);
+  --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.55);
+
+  /* Tipografia */
+  --font-display: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+  --font-heading: 'Cinzel', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Espaçamento & Layout */
+  --container-max: 1220px;
+  --nav-height: 76px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  /* Transições */
+  --ease-olympus: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Domínio de Hades (Alternador de Tema) */
+[data-domain="hades"] {
+  --bg-glow-primary: rgba(155, 109, 255, 0.16);
+  --bg-glow-secondary: rgba(232, 67, 127, 0.07);
+  --bg-glow-tertiary: rgba(155, 109, 255, 0.07);
+
+  --gold-100: #f3ebff;
+  --gold-200: #dcc8ff;
+  --gold-300: #be9aff;
+  --gold-400: #9b6dff;
+  --gold-500: #7c4dff;
+  --gold-600: #5b32c4;
+  --gold-700: #391d82;
+
+  --border-subtle: rgba(155, 109, 255, 0.2);
+  --border-gold: rgba(155, 109, 255, 0.45);
+  --border-bright: rgba(190, 154, 255, 0.78);
+  --glow-gold: 0 0 32px rgba(155, 109, 255, 0.24);
+  --glow-gold-strong: 0 0 48px rgba(155, 109, 255, 0.42);
+}

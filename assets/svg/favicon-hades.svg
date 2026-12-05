@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="hadesPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E4D4FF"/>
+      <stop offset="50%" stop-color="#9B6DFF"/>
+      <stop offset="100%" stop-color="#5B32C4"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="#07090E" stroke="url(#hadesPurple)" stroke-width="3.5"/>
+  <circle cx="32" cy="32" r="24" fill="none" stroke="url(#hadesPurple)" stroke-width="1" stroke-dasharray="3 2" opacity="0.65"/>
+  <!-- Tridente de Hades -->
+  <path d="M32 12v40M21 17v11c0 5 4.5 8 11 8s11-3 11-8V17M21 14l-3 5h6l-3-5zm11-4l-3 5h6l-3-5zm11 4l-3 5h6l-3-5z" fill="none" stroke="url(#hadesPurple)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

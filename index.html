@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monte Olimpo ⚡ — Servidor Oficial no Discord</title>
+  <meta name="description" content="🏛 Bem-vindo ao Monte Olimpo, lar dos deuses e heróis lendários. Ascenda de Espartano a Titã e prove seu valor entre os maiores do panteão. ⚡ Respeito • 🛡 Honra • 👑 Glória">
+  <meta name="theme-color" content="#F5B82E">
+
+  <!-- Open Graph para preview rico quando compartilhado no Discord -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://olimpodc.github.io/monte-olimpo/">
+  <meta property="og:title" content="Monte Olimpo ⚡ — Panteão dos Deuses e Heróis">
+  <meta property="og:description" content="🏛 Lar dos deuses e heróis lendários. Ascenda de Espartano a Titã e prove seu valor entre os maiores do panteão. ⚡ Respeito • 🛡 Honra • 👑 Glória">
+  <meta property="og:image" content="https://olimpodc.github.io/monte-olimpo/assets/img/brasao-olimpo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="assets/svg/favicon.svg">
+
+  <!-- Fontes Clássicas & Modernas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos Modulares -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <canvas id="olympus-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#inicio" class="brand" aria-label="Monte Olimpo Início">
+        <img src="assets/img/brasao-olimpo.jpg" alt="Brasão Monte Olimpo" class="brand-emblem" data-crest-image>
+        <span>MONTE OLIMPO <span data-brand-symbol>⚡</span></span>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#panteao">Panteão</a></li>
+          <li><a href="#decretos">Decretos</a></li>
+          <li><a href="#arena-discord">Arena Ao Vivo</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="live-pill" title="Membros online neste momento via Discord Widget">
+          <span class="live-dot"></span>
+          <span data-online-count>--</span> online
+        </span>
+        <button type="button" class="nav-icon-btn" id="domain-toggle-btn" title="Alternar domínio (Zeus / Hades)">
+          <span aria-hidden="true" data-domain-icon>⚡</span>
+          <span class="nav-btn-label" data-domain-label>Zeus</span>
+        </button>
+        <button type="button" class="nav-icon-btn" id="sound-toggle-btn" title="Ativar ou silenciar efeitos sonoros" aria-pressed="true">
+          <span aria-hidden="true" data-sound-icon>🔊</span>
+        </button>
+        <a href="https://discord.gg/9cfdjsh7n3" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm" data-discord-invite>
+          Entrar ⚡
+        </a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-emblem-wrap reveal">
+          <div class="hero-emblem-ring" aria-hidden="true"></div>
+          <img src="assets/img/brasao-olimpo.jpg" alt="Brasão Oficial do Monte Olimpo" class="hero-emblem" data-crest-image>
+        </div>
+
+        <span class="section-eyebrow reveal">🏛️ Panteão Oficial no Discord</span>
+
+        <h1 class="hero-title reveal">MONTE OLIMPO <span data-brand-symbol>⚡</span></h1>
+
+        <p class="hero-description reveal">
+          🏛 Bem-vindo ao <strong>Monte Olimpo</strong>, lar dos deuses e heróis lendários.
+          Ascenda de <strong>Espartano</strong> a <strong>Titã</strong> e prove seu valor entre os maiores do panteão.
+        </p>
+
+        <div class="pillar-row reveal" aria-label="Pilares do Servidor">
+          <span class="pillar-badge">⚡ Respeito</span>
+          <span class="pillar-badge">🛡 Honra</span>
+          <span class="pillar-badge">👑 Glória</span>
+        </div>
+
+        <div class="hero-cta reveal">
+          <a href="https://discord.gg/9cfdjsh7n3" target="_blank" rel="noopener noreferrer" class="btn btn-gold" data-discord-invite>
+            ⚡ Atravessar os Portões do Olimpo
+          </a>
+          <a href="https://chat.whatsapp.com/Ez5RgbILWZA9J4gGfzuOxn" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" data-whatsapp-invite>
+            💬 Grupo no WhatsApp
+          </a>
+          <a href="#decretos" class="btn btn-outline">
+            📜 Ler Decretos dos Deuses
+          </a>
+        </div>
+
+        <div class="hero-stats reveal">
+          <div class="marble-card stat-box">
+            <div class="stat-value">60+</div>
+            <div class="stat-label">Guerreiros no Exército</div>
+          </div>
+          <div class="marble-card stat-box">
+            <div class="stat-value" data-online-count>--</div>
+            <div class="stat-label">Online Agora no Discord</div>
+          </div>
+          <div class="marble-card stat-box">
+            <div class="stat-value">8</div>
+            <div class="stat-label">Decretos Sagrados</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="greca-divider" aria-hidden="true"></div>
+
+    <!-- ==================== HIERARQUIA & PANTEÃO ==================== -->
+    <section class="section" id="panteao">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">🏛️ Estrutura do Panteão</span>
+          <h2 class="section-title">Deuses Soberanos &amp; Jornada de Ascensão</h2>
+          <p class="section-subtitle">
+            Conheça o Conselho Supremo que governa o Olimpo e os patamares reais que todo membro pode conquistar dentro da comunidade.
+          </p>
+        </div>
+
+        <div class="pantheon-block reveal">
+          <h3 class="pantheon-label">⚡ Conselho Supremo do Olimpo</h3>
+          <div class="roles-grid" id="sovereign-grid"></div>
+        </div>
+
+        <div class="pantheon-block reveal">
+          <h3 class="pantheon-label">⚔️ Trilha de Ascensão dos Guerreiros</h3>
+          <div class="roles-grid" id="ascension-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="greca-divider" aria-hidden="true"></div>
+
+    <!-- ==================== DECRETOS DO MONTE OLIMPO ==================== -->
+    <section class="section" id="decretos">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">📜 Leis Sagradas</span>
+          <h2 class="section-title">Decretos do Monte Olimpo</h2>
+          <p class="section-subtitle">
+            Seja bem-vindo, mortal. Ao entrar no Monte Olimpo, você aceita as leis dos Deuses.
+          </p>
+        </div>
+
+        <div class="decrees-grid" id="decrees-grid"></div>
+
+        <div class="marble-card gods-notice reveal">
+          <h3>📖 OBSERVAÇÃO DOS DEUSES</h3>
+          <p>
+            Nem todas as situações estão descritas nestes decretos. A administração poderá agir sempre que a harmonia e a integridade da comunidade forem ameaçadas.
+          </p>
+          <div class="gods-warning">⚡ Ignorar as leis não o protegerá da ira de Zeus.</div>
+
+          <div class="oath-actions">
+            <button type="button" class="btn btn-gold" id="swear-oath-btn">
+              ⚔️ Aceitar os Decretos de Zeus
+            </button>
+            <a href="https://discord.gg/9cfdjsh7n3" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-discord-invite>
+              Entrar no Servidor Agora
+            </a>
+          </div>
+
+          <p class="oath-confirmed" id="oath-confirmed">
+            ✅ Juramento selado! Os portões do Monte Olimpo estão abertos para você, Espartano.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="greca-divider" aria-hidden="true"></div>
+
+    <!-- ==================== ARENA AO VIVO & WIDGET ==================== -->
+    <section class="section" id="arena-discord">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">⚡ Conexão Direta com o Servidor</span>
+          <h2 class="section-title">Olimpo Ao Vivo no Discord</h2>
+          <p class="section-subtitle">
+            Acompanhe em tempo real quem está conectado, os templos de voz ativos e entre imediatamente pelo painel oficial do servidor.
+          </p>
+        </div>
+
+        <div class="discord-grid">
+          <div class="marble-card live-panel reveal">
+            <div class="live-panel-head">
+              <div>
+                <h3 class="live-server-name" id="live-guild-name">Monte Olimpo ⚡</h3>
+                <span class="live-server-id">ID do Servidor: 758513522216534046</span>
+              </div>
+              <span class="live-pill">
+                <span class="live-dot"></span>
+                <span data-online-count>--</span> guerreiros online
+              </span>
+            </div>
+
+            <div>
+              <h4 class="live-subsection-title">🏛️ Templos de Voz Ativos</h4>
+              <div class="channels-list" id="live-channels">
+                <div class="channel-pill">Carregando templos do Olimpo...</div>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="live-subsection-title">🛡️ Guerreiros em Atividade</h4>
+              <div class="members-grid" id="live-members">
+                <div class="member-item">Consultando o Oráculo do Discord...</div>
+              </div>
+            </div>
+
+            <div class="live-actions">
+              <a href="https://discord.gg/9cfdjsh7n3" target="_blank" rel="noopener noreferrer" class="btn btn-gold" data-discord-invite>
+                ⚡ Juntar-se ao Monte Olimpo
+              </a>
+              <a href="https://chat.whatsapp.com/Ez5RgbILWZA9J4gGfzuOxn" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" data-whatsapp-invite>
+                💬 Entrar no WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="marble-card widget-frame-card reveal">
+            <div class="widget-frame-shell">
+              <iframe
+                src="https://discord.com/widget?id=758513522216534046&theme=dark"
+                width="350"
+                height="500"
+                allowtransparency="true"
+                frameborder="0"
+                title="Widget oficial do Discord Monte Olimpo"
+                sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="assets/img/brasao-olimpo.jpg" alt="Monte Olimpo" class="brand-emblem" data-crest-image>
+        <span>MONTE OLIMPO <span data-brand-symbol>⚡</span></span>
+      </div>
+      <p class="footer-motto">⚡ Respeito • 🛡 Honra • 👑 Glória • ⚜️ Imortalidade</p>
+      <p class="footer-copy">
+        Comunidade oficial no Discord • Convite direto:
+        <a href="https://discord.gg/9cfdjsh7n3" target="_blank" rel="noopener noreferrer" data-discord-invite style="color: var(--gold-300); text-decoration: underline;">
+          discord.gg/9cfdjsh7n3
+        </a>
+        • Grupo WhatsApp:
+        <a href="https://chat.whatsapp.com/Ez5RgbILWZA9J4gGfzuOxn" target="_blank" rel="noopener noreferrer" data-whatsapp-invite style="color: #9bf0bd; text-decoration: underline;">
+          Entrar no Grupo
+        </a>
+      </p>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Voltar ao topo" title="Voltar ao topo">
+    ↑
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="js/lore-data.js"></script>
+  <script defer src="js/discord-api.js"></script>
+  <script defer src="js/effects.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

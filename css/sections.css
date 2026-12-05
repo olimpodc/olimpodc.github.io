@@ -1,0 +1,672 @@
+/* =========================================================
+   MONTE OLIMPO ⚡ — Seções & Layout Responsivo
+   ========================================================= */
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  z-index: 50;
+  background: rgba(7, 9, 14, 0.72);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(245, 184, 46, 0.14);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.navbar.is-scrolled {
+  background: rgba(7, 9, 14, 0.92);
+  border-bottom-color: rgba(245, 184, 46, 0.3);
+}
+
+.navbar-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: var(--gold-200);
+}
+
+.brand-emblem {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold-400);
+  box-shadow: 0 0 18px rgba(245, 184, 46, 0.3);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.65rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-soft);
+  transition: color 0.2s ease;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: var(--gold-400);
+  transform: scaleX(0);
+  transition: transform 0.25s var(--ease-olympus);
+}
+
+.nav-links a:hover,
+.nav-links a.is-active {
+  color: var(--gold-200);
+}
+
+.nav-links a:hover::after,
+.nav-links a.is-active::after {
+  transform: scaleX(1);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.nav-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-gold);
+  background: rgba(245, 184, 46, 0.08);
+  color: var(--gold-200);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding-top: calc(var(--nav-height) + clamp(3rem, 7vw, 5.5rem));
+  padding-bottom: clamp(4rem, 7vw, 6rem);
+  text-align: center;
+  position: relative;
+}
+
+.hero-emblem-wrap {
+  position: relative;
+  width: clamp(148px, 22vw, 198px);
+  height: clamp(148px, 22vw, 198px);
+  margin-inline: auto;
+  margin-bottom: 1.8rem;
+}
+
+.hero-emblem-ring {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(245, 184, 46, 0.75),
+    rgba(245, 184, 46, 0.05),
+    rgba(255, 224, 130, 0.8),
+    rgba(245, 184, 46, 0.05),
+    rgba(245, 184, 46, 0.75)
+  );
+  filter: blur(12px);
+  opacity: 0.65;
+  animation: rotateSlow 14s linear infinite;
+}
+
+.hero-emblem {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--gold-400);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.75), var(--glow-gold-strong);
+  animation: floatHero 6s ease-in-out infinite;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6.2vw, 4.65rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1.08;
+  background: linear-gradient(180deg, #fffdf5 0%, var(--gold-200) 42%, var(--gold-400) 82%, var(--gold-600) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 26px rgba(245, 184, 46, 0.24));
+  margin-bottom: 1.15rem;
+}
+
+.hero-description {
+  max-width: 720px;
+  margin-inline: auto;
+  color: var(--text-soft);
+  font-size: clamp(1.03rem, 1.8vw, 1.2rem);
+  line-height: 1.75;
+  margin-bottom: 1.6rem;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 780px;
+  margin: 2.75rem auto 0;
+}
+
+.stat-box {
+  padding: 1.15rem 1rem;
+  text-align: center;
+}
+
+.stat-value {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  font-weight: 800;
+  color: var(--gold-300);
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* ---------- Hierarquia & Panteão ---------- */
+.pantheon-block + .pantheon-block {
+  margin-top: 3rem;
+}
+
+.pantheon-label {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-200);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pantheon-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border-gold), transparent);
+}
+
+.roles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.role-card {
+  padding: 1.65rem;
+  border-top: 3px solid var(--role-accent, var(--gold-400));
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.role-card:hover {
+  transform: translateY(-5px);
+}
+
+.role-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.role-shield {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--role-accent, var(--gold-400));
+  box-shadow: 0 0 20px color-mix(in srgb, var(--role-accent, #f5b82e) 24%, transparent);
+}
+
+.role-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-soft);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.role-name {
+  font-family: var(--font-heading);
+  font-size: 1.18rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--role-accent, var(--gold-300));
+}
+
+.role-desc {
+  font-size: 0.93rem;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.role-step {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+/* ---------- Decretos do Monte Olimpo ---------- */
+.decrees-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.decree-card {
+  padding: 1.5rem 1.6rem;
+  display: flex;
+  gap: 1.1rem;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.decree-card:hover {
+  transform: translateY(-3px);
+}
+
+.decree-card.is-highlighted {
+  border-color: var(--gold-300);
+  box-shadow: var(--shadow-card), var(--glow-gold-strong);
+}
+
+.decree-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  background: rgba(245, 184, 46, 0.1);
+  border: 1px solid var(--border-gold);
+}
+
+.decree-num {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--gold-300);
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+
+.decree-title {
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-ivory);
+  margin-bottom: 0.4rem;
+}
+
+.decree-text {
+  font-size: 0.93rem;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+/* Observação dos Deuses + Juramento */
+.gods-notice {
+  margin-top: 2rem;
+  padding: 2rem;
+  border: 1px solid var(--border-gold);
+  background:
+    radial-gradient(circle at center, rgba(245, 184, 46, 0.1), transparent 70%),
+    linear-gradient(180deg, rgba(22, 28, 44, 0.92), rgba(10, 13, 20, 0.96));
+  text-align: center;
+}
+
+.gods-notice h3 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--gold-300);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.75rem;
+}
+
+.gods-notice p {
+  max-width: 720px;
+  margin-inline: auto;
+  color: var(--text-soft);
+  margin-bottom: 0.9rem;
+}
+
+.gods-warning {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--gold-200);
+  font-size: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.oath-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.oath-confirmed {
+  margin-top: 1rem;
+  font-size: 0.92rem;
+  color: #9bf0bd;
+  font-weight: 600;
+  display: none;
+}
+
+.oath-confirmed.is-visible {
+  display: block;
+  animation: fadeUp 0.45s var(--ease-olympus);
+}
+
+/* ---------- Arena Ao Vivo & Widget Discord ---------- */
+.discord-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+.live-panel {
+  padding: 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.live-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.live-server-name {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  color: var(--gold-200);
+}
+
+.live-server-id {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.live-subsection-title {
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+  margin-bottom: 0.75rem;
+}
+
+.channels-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.channel-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.86rem;
+  color: var(--text-soft);
+}
+
+.channel-pill.has-users {
+  border-color: var(--border-gold);
+  background: rgba(245, 184, 46, 0.08);
+  color: var(--gold-100);
+}
+
+.members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 0.7rem;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.member-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.member-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+}
+
+.member-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.member-status {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid #121826;
+}
+
+.member-status.online { background: var(--status-online); }
+.member-status.idle { background: var(--status-idle); }
+.member-status.dnd { background: var(--status-dnd); }
+
+.member-info {
+  min-width: 0;
+}
+
+.member-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-ivory);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.member-game {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.live-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.widget-frame-card {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.widget-frame-shell {
+  width: 100%;
+  max-width: 360px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  background: #1e2124;
+}
+
+.widget-frame-shell iframe {
+  display: block;
+  width: 100%;
+  height: 500px;
+  border: 0;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  position: relative;
+  z-index: 2;
+  padding-block: 3rem 2.25rem;
+  border-top: 1px solid rgba(245, 184, 46, 0.18);
+  background: rgba(6, 8, 12, 0.92);
+  text-align: center;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer-motto {
+  font-family: var(--font-heading);
+  color: var(--gold-300);
+  letter-spacing: 0.12em;
+  font-size: 0.92rem;
+}
+
+.footer-copy {
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+/* ---------- Responsividade ---------- */
+@media (max-width: 980px) {
+  .discord-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .roles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .nav-links {
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 1.1rem;
+    background: rgba(7, 9, 14, 0.97);
+    border-bottom: 1px solid var(--border-gold);
+    transform: translateY(-130%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s var(--ease-olympus), opacity 0.3s ease;
+  }
+
+  .nav-links.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-actions .live-pill,
+  .nav-btn-label {
+    display: none;
+  }
+
+  .nav-icon-btn {
+    padding: 0 0.55rem;
+  }
+
+  .hero-stats,
+  .roles-grid,
+  .decrees-grid,
+  .channels-list {
+    grid-template-columns: 1fr;
+  }
+}
