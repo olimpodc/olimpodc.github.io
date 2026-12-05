@@ -138,43 +138,47 @@
 
   /* ---------------------------------------------------------
      SPRITE PROCEDURAL DE ALMA ERRANTE (HADES)
-     Núcleo espectral pulsante + cauda ectoplásmica ondulante
-     em múltiplos segmentos + micro-orbe orbitando.
+     Mesma velocidade serena e mesma proporção visual do modo Zeus
+     (almas delicadas + grãos finos de poeira abissal).
      --------------------------------------------------------- */
   function createSoul(width, height, randomY = false) {
-    const headRadius = 2.2 + Math.random() * 1.9;
-    const tailLength = 14 + Math.random() * 10;
+    const isDustMote = Math.random() < 0.42; // Equilibra densidade visual igual ao Zeus
+    const headRadius = isDustMote ? 1.0 + Math.random() * 1.0 : 2.0 + Math.random() * 1.6;
+    const tailLength = 12 + Math.random() * 9;
     const trail = [];
     const startX = Math.random() * width;
-    const startY = randomY ? Math.random() * height : height + 24;
+    const startY = randomY ? Math.random() * height : height + 22;
     const segments = 7;
 
-    for (let i = 0; i < segments; i++) {
-      trail.push({ x: startX, y: startY + i * (tailLength / segments) });
+    if (!isDustMote) {
+      for (let i = 0; i < segments; i++) {
+        trail.push({ x: startX, y: startY + i * (tailLength / segments) });
+      }
     }
 
     return {
       kind: 'hades',
+      isDustMote,
       x: startX,
       y: startY,
       vx: 0,
       vy: 0,
-      speedY: 0.32 + Math.random() * 0.42,
-      swayAmp: 0.28 + Math.random() * 0.36,
-      swayFreq: 0.022 + Math.random() * 0.018,
+      speedY: 0.2 + Math.random() * 0.34, // Mesma velocidade vertical do Zeus
+      swayAmp: 0.16 + Math.random() * 0.24, // Mesma amplitude suave do Zeus
+      swayFreq: 0.012 + Math.random() * 0.014, // Mesma frequência calma do Zeus
       phase: Math.random() * Math.PI * 2,
       wispPhase: Math.random() * Math.PI * 2,
       headRadius,
       tailStep: tailLength / segments,
       trail,
-      baseAlpha: 0.24 + Math.random() * 0.26,
+      baseAlpha: isDustMote ? 0.2 + Math.random() * 0.2 : 0.22 + Math.random() * 0.22,
       hueShift: Math.random() > 0.5,
     };
   }
 
   function updateAndDrawSoul(ctx, soul, width, height, pointer) {
     soul.phase += soul.swayFreq;
-    soul.wispPhase += 0.09;
+    soul.wispPhase += 0.042; // Ondulação calma acompanhando a nova velocidade
 
     const swayX = Math.sin(soul.phase) * soul.swayAmp;
 
@@ -182,22 +186,42 @@
       const dx = soul.x - pointer.x;
       const dy = soul.y - pointer.y;
       const distSq = dx * dx + dy * dy;
-      if (distSq > 25 && distSq < 25600) {
+      if (distSq > 25 && distSq < 22500) {
         const dist = Math.sqrt(distSq);
-        const force = (1 - dist / 160) * 0.09;
+        const force = (1 - dist / 150) * 0.07;
         soul.vx += (dx / dist) * force;
         soul.vy += (dy / dist) * force;
       }
     }
 
-    soul.vx *= 0.94;
-    soul.vy *= 0.94;
+    soul.vx *= 0.95;
+    soul.vy *= 0.95;
 
     soul.x += swayX + soul.vx;
     soul.y -= soul.speedY - soul.vy;
 
-    if (soul.y < -36 || soul.x < -36 || soul.x > width + 36) {
+    if (soul.y < -30 || soul.x < -30 || soul.x > width + 30) {
       Object.assign(soul, createSoul(width, height, false));
+      return;
+    }
+
+    // Mesmo fade suave nas bordas superior e inferior usado no Zeus
+    const edgeFade =
+      soul.y < 80
+        ? Math.max(0, soul.y / 80)
+        : soul.y > height - 70
+          ? Math.max(0, (height - soul.y) / 70)
+          : 1;
+
+    if (soul.isDustMote) {
+      const shimmer = 0.85 + 0.15 * Math.sin(soul.wispPhase);
+      const moteAlpha = soul.baseAlpha * shimmer * edgeFade;
+      if (moteAlpha <= 0.02) return;
+
+      ctx.beginPath();
+      ctx.arc(soul.x, soul.y, soul.headRadius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(195, 165, 255, ${moteAlpha})`;
+      ctx.fill();
       return;
     }
 
@@ -206,13 +230,15 @@
     for (let i = 1; i < soul.trail.length; i++) {
       const prev = soul.trail[i - 1];
       const curr = soul.trail[i];
-      const wave = Math.sin(soul.wispPhase - i * 0.75) * (0.55 + i * 0.12);
-      curr.x += (prev.x + wave - curr.x) * 0.34;
-      curr.y += (prev.y + soul.tailStep - curr.y) * 0.34;
+      const wave = Math.sin(soul.wispPhase - i * 0.72) * (0.42 + i * 0.09);
+      curr.x += (prev.x + wave - curr.x) * 0.28;
+      curr.y += (prev.y + soul.tailStep - curr.y) * 0.28;
     }
 
-    const pulse = 0.84 + 0.16 * Math.sin(soul.wispPhase * 0.8);
-    const alpha = soul.baseAlpha * pulse;
+    const pulse = 0.86 + 0.14 * Math.sin(soul.wispPhase * 0.7);
+    const alpha = soul.baseAlpha * pulse * edgeFade;
+    if (alpha <= 0.02) return;
+
     const outerRgb = soul.hueShift ? '155, 109, 255' : '130, 150, 255';
     const coreRgb = soul.hueShift ? '236, 224, 255' : '215, 240, 255';
 
@@ -223,18 +249,18 @@
       const p0 = soul.trail[i];
       const p1 = soul.trail[i + 1];
       const ratio = 1 - i / soul.trail.length;
-      ctx.strokeStyle = `rgba(${outerRgb}, ${alpha * ratio * 0.62})`;
-      ctx.lineWidth = Math.max(0.6, soul.headRadius * 1.65 * ratio);
+      ctx.strokeStyle = `rgba(${outerRgb}, ${alpha * ratio * 0.58})`;
+      ctx.lineWidth = Math.max(0.55, soul.headRadius * 1.55 * ratio);
       ctx.beginPath();
       ctx.moveTo(p0.x, p0.y);
       ctx.lineTo(p1.x, p1.y);
       ctx.stroke();
     }
 
-    const glowRadius = soul.headRadius * 3.4;
+    const glowRadius = soul.headRadius * 3.1;
     const grad = ctx.createRadialGradient(soul.x, soul.y, 0, soul.x, soul.y, glowRadius);
-    grad.addColorStop(0, `rgba(${coreRgb}, ${Math.min(0.82, alpha * 1.45)})`);
-    grad.addColorStop(0.38, `rgba(${outerRgb}, ${alpha * 0.65})`);
+    grad.addColorStop(0, `rgba(${coreRgb}, ${Math.min(0.78, alpha * 1.35)})`);
+    grad.addColorStop(0.38, `rgba(${outerRgb}, ${alpha * 0.58})`);
     grad.addColorStop(1, 'transparent');
 
     ctx.fillStyle = grad;
@@ -242,16 +268,16 @@
     ctx.arc(soul.x, soul.y, glowRadius, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.fillStyle = `rgba(${coreRgb}, ${Math.min(0.9, alpha * 1.6)})`;
+    ctx.fillStyle = `rgba(${coreRgb}, ${Math.min(0.86, alpha * 1.5)})`;
     ctx.beginPath();
-    ctx.arc(soul.x, soul.y, soul.headRadius * 0.72, 0, Math.PI * 2);
+    ctx.arc(soul.x, soul.y, soul.headRadius * 0.7, 0, Math.PI * 2);
     ctx.fill();
 
-    const orbitX = soul.x + Math.cos(soul.wispPhase * 1.1) * (soul.headRadius * 1.9);
-    const orbitY = soul.y + Math.sin(soul.wispPhase * 1.1) * (soul.headRadius * 1.2) + 2;
-    ctx.fillStyle = `rgba(${coreRgb}, ${alpha * 0.7})`;
+    const orbitX = soul.x + Math.cos(soul.wispPhase * 1.05) * (soul.headRadius * 1.8);
+    const orbitY = soul.y + Math.sin(soul.wispPhase * 1.05) * (soul.headRadius * 1.15) + 2;
+    ctx.fillStyle = `rgba(${coreRgb}, ${alpha * 0.65})`;
     ctx.beginPath();
-    ctx.arc(orbitX, orbitY, 0.85, 0, Math.PI * 2);
+    ctx.arc(orbitX, orbitY, 0.8, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.restore();
@@ -278,15 +304,12 @@
     let activeMode = currentDomain();
     let entities = [];
 
-    function desiredCount(mode) {
-      if (window.innerWidth < 768) {
-        return mode === 'hades' ? 10 : 14;
-      }
-      return mode === 'hades' ? 18 : 24;
+    function desiredCount() {
+      return window.innerWidth < 768 ? 14 : 24;
     }
 
     function populateEntities(mode) {
-      const count = desiredCount(mode);
+      const count = desiredCount();
       entities = [];
       for (let i = 0; i < count; i++) {
         entities.push(

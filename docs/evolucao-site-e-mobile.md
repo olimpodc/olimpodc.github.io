@@ -31,7 +31,7 @@ Este documento registra a arquitetura front-end, as funcionalidades interativas 
 ### 2.2. Sprites Ambientais por Domínio (`js/ambient-sprites.js`) e Performance Mobile
 - Módulo 100% isolado que diferencia a atmosfera visual no `<canvas id="olympus-canvas">` conforme o domínio ativo:
   - **Domínio de Zeus ⚡**: Lâminas delicadas de folha de ouro e grãos finos de poeira divina que sobem lentamente girando no próprio eixo em 3D suave, refletindo a luz quente sem tremedeira ou poluição visual.
-  - **Domínio de Hades 🔱**: Almas errantes delicadas com núcleo pulsante, micro-partícula em órbita e cauda ectoplásmica de 7 segmentos com ondulação contínua.
+  - **Domínio de Hades 🔱**: Almas errantes delicadas com núcleo pulsante, micro-partícula em órbita, cauda ectoplásmica suave e grãos finos de poeira abissal, calibradas exatamente com a mesma velocidade serena e densidade visual do modo Zeus.
 - **Reversibilidade imediata**: Caso deseje retornar às fagulhas clássicas de `effects.js`, basta remover ou comentar a linha `<script defer src="js/ambient-sprites.js"></script>` no `index.html`.
 - Em desktops (`(hover: hover) and (pointer: fine)`), o movimento do mouse projeta uma aura radial sutil e reage levemente nos elementos próximos; em telas móveis (`< 768px`), a contagem reduz para `10` elementos simultâneos mantendo 60fps sem poluir a leitura.
 
