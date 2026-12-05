@@ -12,10 +12,54 @@
     });
   }
 
+  function animateNumericElement(el, targetValue, suffix = '') {
+    const target = Number(targetValue);
+    if (!Number.isFinite(target)) {
+      el.textContent = `${targetValue}${suffix}`;
+      return;
+    }
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      el.textContent = `${target}${suffix}`;
+      return;
+    }
+
+    const currentParsed = parseInt(String(el.textContent).replace(/\D/g, ''), 10);
+    const start = Number.isFinite(currentParsed) ? currentParsed : 0;
+    if (start === target && el.textContent === `${target}${suffix}`) return;
+
+    const duration = 900;
+    const startTime = performance.now();
+
+    function step(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = Math.round(start + (target - start) * eased);
+      el.textContent = `${value}${suffix}`;
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      }
+    }
+
+    requestAnimationFrame(step);
+  }
+
   function updateOnlineCounters(count) {
     const counters = document.querySelectorAll('[data-online-count]');
     counters.forEach((el) => {
-      el.textContent = String(count);
+      if (typeof count === 'number' && el.hasAttribute('data-animate-count')) {
+        animateNumericElement(el, count);
+      } else {
+        el.textContent = String(count);
+      }
+    });
+  }
+
+  function updateTotalMemberCounters(count) {
+    if (typeof count !== 'number' || count <= 0) return;
+    document.querySelectorAll('[data-total-members]').forEach((el) => {
+      animateNumericElement(el, count);
     });
   }
 
@@ -121,16 +165,32 @@
     const timeout = setTimeout(() => controller.abort(), 8000);
 
     try {
-      const response = await fetch(config.widgetApiUrl, {
-        signal: controller.signal,
-        cache: 'no-store',
-      });
+      const [widgetResult, inviteResult] = await Promise.allSettled([
+        fetch(config.widgetApiUrl, { signal: controller.signal, cache: 'no-store' }),
+        config.inviteApiUrl
+          ? fetch(config.inviteApiUrl, { signal: controller.signal, cache: 'no-store' })
+          : Promise.resolve(null),
+      ]);
 
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
+      let onlineFromInvite = null;
+      if (inviteResult.status === 'fulfilled' && inviteResult.value && inviteResult.value.ok) {
+        const inviteData = await inviteResult.value.json();
+        if (typeof inviteData.approximate_member_count === 'number') {
+          updateTotalMemberCounters(inviteData.approximate_member_count);
+        }
+        if (typeof inviteData.approximate_presence_count === 'number') {
+          onlineFromInvite = inviteData.approximate_presence_count;
+        }
       }
 
-      const data = await response.json();
+      if (widgetResult.status !== 'fulfilled' || !widgetResult.value.ok) {
+        if (onlineFromInvite !== null) {
+          updateOnlineCounters(onlineFromInvite);
+        }
+        throw new Error('Widget unavailable');
+      }
+
+      const data = await widgetResult.value.json();
 
       const guildNameEl = document.getElementById('live-guild-name');
       if (guildNameEl && data.name) {
@@ -145,7 +205,9 @@
           ? data.presence_count
           : Array.isArray(data.members)
             ? data.members.length
-            : '--';
+            : onlineFromInvite !== null
+              ? onlineFromInvite
+              : '--';
 
       updateOnlineCounters(onlineCount);
       renderChannels(data.channels || [], data.members || []);
@@ -174,6 +236,8 @@
       clearTimeout(timeout);
     }
   }
+
+  window.Olimpo.animateNumericElement = animateNumericElement;
 
   window.Olimpo.initDiscordWidget = function initDiscordWidget() {
     fetchWidgetData();

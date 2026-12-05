@@ -136,8 +136,9 @@
 
     let width = 0;
     let height = 0;
-    const emberCount = 42;
+    const emberCount = 54;
     const embers = [];
+    const pointer = { x: null, y: null, active: false };
 
     function resize() {
       width = canvas.width = window.innerWidth;
@@ -151,7 +152,9 @@
         radius: 0.8 + Math.random() * 2.1,
         speedY: 0.25 + Math.random() * 0.65,
         drift: (Math.random() - 0.5) * 0.35,
-        alpha: 0.2 + Math.random() * 0.55,
+        vx: 0,
+        vy: 0,
+        alpha: 0.22 + Math.random() * 0.55,
       };
     }
 
@@ -161,22 +164,58 @@
     }
 
     window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener(
+      'mousemove',
+      (event) => {
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        pointer.active = true;
+      },
+      { passive: true }
+    );
+    window.addEventListener('mouseleave', () => {
+      pointer.active = false;
+    });
 
     function tick() {
       ctx.clearRect(0, 0, width, height);
 
+      const isHades = document.documentElement.getAttribute('data-domain') === 'hades';
+      const rgb = isHades ? '155, 109, 255' : '245, 184, 46';
+
+      // Aura sutil acompanhando o cursor
+      if (pointer.active && pointer.x !== null && pointer.y !== null) {
+        const aura = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 150);
+        aura.addColorStop(0, `rgba(${rgb}, 0.14)`);
+        aura.addColorStop(1, 'transparent');
+        ctx.fillStyle = aura;
+        ctx.fillRect(pointer.x - 150, pointer.y - 150, 300, 300);
+      }
+
       for (let i = 0; i < embers.length; i++) {
         const e = embers[i];
-        e.y -= e.speedY;
-        e.x += e.drift;
+
+        if (pointer.active && pointer.x !== null && pointer.y !== null) {
+          const dx = pointer.x - e.x;
+          const dy = pointer.y - e.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq > 25 && distSq < 28000) {
+            const dist = Math.sqrt(distSq);
+            const force = (1 - dist / 167) * 0.14;
+            e.vx += (dx / dist) * force;
+            e.vy += (dy / dist) * force;
+          }
+        }
+
+        e.vx *= 0.94;
+        e.vy *= 0.94;
+        e.y -= e.speedY - e.vy;
+        e.x += e.drift + e.vx;
 
         if (e.y < -12 || e.x < -20 || e.x > width + 20) {
           embers[i] = createEmber(false);
           continue;
         }
-
-        const isHades = document.documentElement.getAttribute('data-domain') === 'hades';
-        const rgb = isHades ? '155, 109, 255' : '245, 184, 46';
 
         ctx.beginPath();
         ctx.arc(e.x, e.y, e.radius, 0, Math.PI * 2);

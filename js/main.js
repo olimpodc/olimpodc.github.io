@@ -10,6 +10,7 @@
     OLYMPUS_DECREES,
     initDiscordWidget,
     initEffects,
+    animateNumericElement,
     playThunder,
     playChime,
     triggerLightningFlash,
@@ -195,10 +196,15 @@
     }
   }
 
-  function createRoleCard(role) {
+  function createRoleCard(role, isInteractive = false) {
     const card = document.createElement('article');
-    card.className = 'marble-card role-card';
+    card.className = `marble-card role-card${isInteractive ? ' is-interactive' : ''}`;
     card.style.setProperty('--role-accent', role.color);
+    if (isInteractive) {
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-pressed', 'false');
+    }
 
     const top = document.createElement('div');
     top.className = 'role-top';
@@ -223,7 +229,7 @@
 
     const step = document.createElement('div');
     step.className = 'role-step';
-    step.textContent = role.step;
+    step.textContent = isInteractive ? `${role.step} • Clique para ouvir` : role.step;
 
     card.append(top, name, desc, step);
     return card;
@@ -232,13 +238,58 @@
   function renderPantheon() {
     const sovereignGrid = document.getElementById('sovereign-grid');
     const ascensionGrid = document.getElementById('ascension-grid');
+    const oracleEl = document.getElementById('deity-oracle');
+    const oracleTitle = document.getElementById('deity-oracle-title');
+    const oracleQuote = document.getElementById('deity-oracle-quote');
 
     if (sovereignGrid) {
-      SOVEREIGN_ROLES.forEach((role) => sovereignGrid.appendChild(createRoleCard(role)));
+      const sovereignCards = [];
+
+      const selectDeity = (role, activeCard, withEffects = true) => {
+        sovereignCards.forEach((c) => {
+          const isMatch = c === activeCard;
+          c.classList.toggle('is-selected', isMatch);
+          c.setAttribute('aria-pressed', String(isMatch));
+        });
+
+        if (oracleEl && oracleTitle && oracleQuote) {
+          oracleEl.style.setProperty('--oracle-accent', role.color);
+          oracleTitle.textContent = `${role.icon} Bênção de ${role.name}`;
+          oracleQuote.textContent = role.blessing || role.description;
+        }
+
+        if (withEffects) {
+          if (role.id === 'zeus' || role.id === 'hades') {
+            if (triggerLightningFlash) triggerLightningFlash();
+            if (playThunder) playThunder();
+          } else if (playChime) {
+            playChime();
+          }
+        }
+      };
+
+      SOVEREIGN_ROLES.forEach((role, index) => {
+        const card = createRoleCard(role, true);
+        sovereignCards.push(card);
+
+        card.addEventListener('click', () => selectDeity(role, card, true));
+        card.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            selectDeity(role, card, true);
+          }
+        });
+
+        sovereignGrid.appendChild(card);
+
+        if (index === 0) {
+          selectDeity(role, card, false);
+        }
+      });
     }
 
     if (ascensionGrid) {
-      ASCENSION_ROLES.forEach((role) => ascensionGrid.appendChild(createRoleCard(role)));
+      ASCENSION_ROLES.forEach((role) => ascensionGrid.appendChild(createRoleCard(role, false)));
     }
   }
 
@@ -331,10 +382,24 @@
     });
   }
 
+  function initHeroCounters() {
+    if (!animateNumericElement) return;
+    document.querySelectorAll('[data-animate-static]').forEach((el) => {
+      const target = Number(el.getAttribute('data-animate-static'));
+      el.textContent = '0';
+      animateNumericElement(el, target);
+    });
+    document.querySelectorAll('[data-total-members]').forEach((el) => {
+      el.textContent = '0+';
+      animateNumericElement(el, 60, '+');
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initDomainAndSound();
     initNavbar();
     initCommunityLinks();
+    initHeroCounters();
     renderPantheon();
     initDecreesActions();
     initDiscordWidget();

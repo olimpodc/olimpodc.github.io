@@ -7,36 +7,46 @@ window.Olimpo = window.Olimpo || {};
 window.Olimpo.SERVER_CONFIG = {
   guildId: '758513522216534046',
   widgetApiUrl: 'https://discord.com/api/guilds/758513522216534046/widget.json',
+  inviteApiUrl: 'https://discord.com/api/v10/invites/9cfdjsh7n3?with_counts=true',
   fallbackInvite: 'https://discord.gg/9cfdjsh7n3',
   whatsappInvite: 'https://chat.whatsapp.com/Ez5RgbILWZA9J4gGfzuOxn',
 };
 
 window.Olimpo.SOVEREIGN_ROLES = [
   {
+    id: 'zeus',
     name: 'ZEUS O SUPREMO',
     icon: '⚡',
     color: 'var(--role-zeus)',
     badge: 'Conselho Supremo',
     description:
-      'Senhor dos céus, dos raios e da ordem maior do panteão. Conduz os destinos e protege a soberania do Monte Olimpo.',
+      'Rei absoluto dos céus e senhor dos relâmpagos. Sua voz dita a ordem do panteão, sua justiça é implacável e nenhum mortal ousa desafiar a soberania do trono dourado do Olimpo.',
+    blessing:
+      '“Ergam suas armas sob o meu trovão. Aquele que caminha com honra e respeito jamais temerá a fúria dos céus.”',
     step: 'Autoridade Máxima',
   },
   {
+    id: 'hera',
     name: 'HERA A RAINHA',
     icon: '👑',
     color: 'var(--role-hera)',
     badge: 'Conselho Supremo',
     description:
-      'Rainha do Olimpo e guardiã da lealdade, da harmonia e da irmandade entre todos os membros da comunidade.',
+      'Rainha soberana do Olimpo e guardiã da lealdade, da união e da irmandade que mantém firme cada guerreiro dentro dos portões sagrados.',
+    blessing:
+      '“A verdadeira glória nasce da lealdade entre irmãos. Protejam a irmandade, e o Olimpo os coroará com imortalidade.”',
     step: 'Regência Divina',
   },
   {
+    id: 'hades',
     name: 'HADES O SOBERANO',
     icon: '🔱',
     color: 'var(--role-hades)',
     badge: 'Conselho Supremo',
     description:
-      'Soberano das profundezas e da justiça implacável. Zela pelo cumprimento dos decretos e pelo equilíbrio do reino.',
+      'Soberano das profundezas e senhor da justiça implacável. Vigia o cumprimento das leis sagradas e garante o equilíbrio eterno do reino.',
+    blessing:
+      '“Das sombras eu observo cada juramento. Quebrá-los traz minha sentença; honrá-los garante meu respeito eterno.”',
     step: 'Justiça do Submundo',
   },
 ];
