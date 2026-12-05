@@ -17,7 +17,7 @@ Este documento registra a arquitetura front-end, as funcionalidades interativas 
   - `lore-data.js`: Configurações de API do servidor Discord, cargos do Conselho Supremo (com descrições e bênçãos), cargos de Ascensão e os 8 Decretos do Olimpo.
   - `discord-api.js`: Consulta paralela ao Widget Oficial (`widget.json`) e à API de Convite (`with_counts=true`) para exibir membros online, total exato de membros do servidor, canais de voz ativos e lista de guerreiros conectados, com contadores numéricos animados.
   - `effects.js`: Sistema de fagulhas originais em `<canvas>` (mantido como *fallback*), *scroll reveal* e efeito visual de clarão de relâmpago (`triggerLightningFlash`) sem efeitos sonoros.
-  - `ambient-sprites.js`: Módulo independente e reversível que substitui as fagulhas por **micro-relâmpagos instáveis animados** (multi-frame) no domínio de Zeus e **almas errantes com cauda ondulante** no domínio de Hades.
+  - `ambient-sprites.js`: Módulo independente e reversível que substitui as fagulhas por **poeira divina e lâminas de ouro flutuando em rotação 3D suave** no domínio de Zeus e **almas errantes com cauda ondulante** no domínio de Hades.
   - `main.js`: Orquestração de tema Zeus/Hades, menu mobile acessível, interação nos cards dos Deuses Soberanos com modal flutuante de bênção e selo de juramento persistente em `localStorage`.
 
 ---
@@ -30,7 +30,7 @@ Este documento registra a arquitetura front-end, as funcionalidades interativas 
 
 ### 2.2. Sprites Ambientais por Domínio (`js/ambient-sprites.js`) e Performance Mobile
 - Módulo 100% isolado que diferencia a atmosfera visual no `<canvas id="olympus-canvas">` conforme o domínio ativo:
-  - **Domínio de Zeus ⚡**: Micro-relâmpagos instáveis (`13px–27px`) com 4 frames de zigue-zague e ramificações elétricas que alternam rapidamente em tela, piscam e dissipam.
+  - **Domínio de Zeus ⚡**: Lâminas delicadas de folha de ouro e grãos finos de poeira divina que sobem lentamente girando no próprio eixo em 3D suave, refletindo a luz quente sem tremedeira ou poluição visual.
   - **Domínio de Hades 🔱**: Almas errantes delicadas com núcleo pulsante, micro-partícula em órbita e cauda ectoplásmica de 7 segmentos com ondulação contínua.
 - **Reversibilidade imediata**: Caso deseje retornar às fagulhas clássicas de `effects.js`, basta remover ou comentar a linha `<script defer src="js/ambient-sprites.js"></script>` no `index.html`.
 - Em desktops (`(hover: hover) and (pointer: fine)`), o movimento do mouse projeta uma aura radial sutil e reage levemente nos elementos próximos; em telas móveis (`< 768px`), a contagem reduz para `10` elementos simultâneos mantendo 60fps sem poluir a leitura.
