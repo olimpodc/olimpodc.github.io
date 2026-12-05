@@ -220,7 +220,8 @@
 
     const step = document.createElement('div');
     step.className = 'role-step';
-    step.textContent = isInteractive ? `${role.step} • Clique pra bênção` : role.step;
+    const ctaText = role.ctaLabel || 'Clique pra bênção';
+    step.textContent = isInteractive ? `${role.step} • ${ctaText}` : role.step;
 
     card.append(top, name, desc, step);
     return card;
@@ -231,84 +232,90 @@
     const ascensionGrid = document.getElementById('ascension-grid');
     const modalEl = document.getElementById('blessing-modal');
     const modalIcon = document.getElementById('blessing-modal-icon');
+    const modalEyebrow = document.getElementById('blessing-modal-eyebrow');
     const modalTitle = document.getElementById('blessing-modal-title');
     const modalQuote = document.getElementById('blessing-modal-quote');
 
-    if (sovereignGrid) {
-      const sovereignCards = [];
-      let lastTriggerCard = null;
+    const interactiveCards = [];
+    let lastTriggerCard = null;
 
-      const closeBlessingModal = () => {
-        if (!modalEl || !modalEl.classList.contains('is-open')) return;
-        modalEl.classList.remove('is-open');
-        modalEl.setAttribute('aria-hidden', 'true');
-        sovereignCards.forEach((c) => {
-          c.classList.remove('is-selected');
-          c.setAttribute('aria-pressed', 'false');
-        });
-        if (lastTriggerCard) {
-          lastTriggerCard.focus();
-          lastTriggerCard = null;
-        }
-      };
-
-      const openBlessingModal = (role, activeCard) => {
-        lastTriggerCard = activeCard;
-        sovereignCards.forEach((c) => {
-          const isMatch = c === activeCard;
-          c.classList.toggle('is-selected', isMatch);
-          c.setAttribute('aria-pressed', String(isMatch));
-        });
-
-        if (modalEl && modalIcon && modalTitle && modalQuote) {
-          modalEl.style.setProperty('--oracle-accent', role.color);
-          modalIcon.textContent = role.icon;
-          modalTitle.textContent = `Bênção de ${role.name}`;
-          modalQuote.textContent = role.blessing || role.description;
-          modalEl.classList.add('is-open');
-          modalEl.setAttribute('aria-hidden', 'false');
-
-          const primaryCloseBtn = modalEl.querySelector('.blessing-close-btn');
-          if (primaryCloseBtn) primaryCloseBtn.focus();
-        }
-      };
-
-      if (modalEl) {
-        modalEl.querySelectorAll('[data-close-blessing]').forEach((btn) => {
-          btn.addEventListener('click', closeBlessingModal);
-        });
-
-        modalEl.addEventListener('click', (event) => {
-          if (event.target === modalEl) {
-            closeBlessingModal();
-          }
-        });
-
-        document.addEventListener('keydown', (event) => {
-          if (event.key === 'Escape' && modalEl.classList.contains('is-open')) {
-            closeBlessingModal();
-          }
-        });
+    const closeBlessingModal = () => {
+      if (!modalEl || !modalEl.classList.contains('is-open')) return;
+      modalEl.classList.remove('is-open');
+      modalEl.setAttribute('aria-hidden', 'true');
+      interactiveCards.forEach((c) => {
+        c.classList.remove('is-selected');
+        c.setAttribute('aria-pressed', 'false');
+      });
+      if (lastTriggerCard) {
+        lastTriggerCard.focus();
+        lastTriggerCard = null;
       }
+    };
 
-      SOVEREIGN_ROLES.forEach((role) => {
-        const card = createRoleCard(role, true);
-        sovereignCards.push(card);
+    const openBlessingModal = (role, activeCard) => {
+      lastTriggerCard = activeCard;
+      interactiveCards.forEach((c) => {
+        const isMatch = c === activeCard;
+        c.classList.toggle('is-selected', isMatch);
+        c.setAttribute('aria-pressed', String(isMatch));
+      });
 
-        card.addEventListener('click', () => openBlessingModal(role, card));
-        card.addEventListener('keydown', (event) => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            openBlessingModal(role, card);
-          }
-        });
+      if (modalEl && modalIcon && modalTitle && modalQuote) {
+        modalEl.style.setProperty('--oracle-accent', role.color);
+        modalIcon.textContent = role.icon;
+        if (modalEyebrow) {
+          modalEyebrow.textContent = role.modalEyebrow || 'Bênção Divina';
+        }
+        modalTitle.textContent = role.modalTitle || `Bênção de ${role.name}`;
+        modalQuote.textContent = role.blessing || role.description;
+        modalEl.classList.add('is-open');
+        modalEl.setAttribute('aria-hidden', 'false');
 
-        sovereignGrid.appendChild(card);
+        const primaryCloseBtn = modalEl.querySelector('.blessing-close-btn');
+        if (primaryCloseBtn) primaryCloseBtn.focus();
+      }
+    };
+
+    if (modalEl) {
+      modalEl.querySelectorAll('[data-close-blessing]').forEach((btn) => {
+        btn.addEventListener('click', closeBlessingModal);
+      });
+
+      modalEl.addEventListener('click', (event) => {
+        if (event.target === modalEl) {
+          closeBlessingModal();
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && modalEl.classList.contains('is-open')) {
+          closeBlessingModal();
+        }
       });
     }
 
+    const bindInteractiveRole = (role, container) => {
+      const card = createRoleCard(role, true);
+      interactiveCards.push(card);
+
+      card.addEventListener('click', () => openBlessingModal(role, card));
+      card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openBlessingModal(role, card);
+        }
+      });
+
+      container.appendChild(card);
+    };
+
+    if (sovereignGrid) {
+      SOVEREIGN_ROLES.forEach((role) => bindInteractiveRole(role, sovereignGrid));
+    }
+
     if (ascensionGrid) {
-      ASCENSION_ROLES.forEach((role) => ascensionGrid.appendChild(createRoleCard(role, false)));
+      ASCENSION_ROLES.forEach((role) => bindInteractiveRole(role, ascensionGrid));
     }
   }
 

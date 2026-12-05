@@ -53,30 +53,48 @@ window.Olimpo.SOVEREIGN_ROLES = [
 
 window.Olimpo.ASCENSION_ROLES = [
   {
+    id: 'espartanos',
     name: 'ESPARTANOS',
     icon: '🛡️',
     color: 'var(--role-espartano)',
     badge: 'Base do Exército',
     description:
       'A porta de entrada da irmandade. Guerreiros de honra, força e lealdade que iniciam sua jornada rumo à imortalidade.',
+    modalEyebrow: 'Degrau I — Iniciação',
+    modalTitle: 'Juramento dos ESPARTANOS',
+    blessing:
+      '“Nenhum guerreiro nasce lenda. Empunhe seu escudo, honre cada irmão nas arenas e dê o primeiro passo rumo à glória eterna do Monte Olimpo.”',
+    ctaLabel: 'Clique pra ler',
     step: 'Degrau I — Iniciação',
   },
   {
+    id: 'semideuses',
     name: 'SEMI-DEUSES',
     icon: '⚔️',
     color: 'var(--role-semideus)',
     badge: 'Elite Ascendente',
     description:
       'Heróis que se destacaram nas arenas, nas conversas e na convivência, despertando a centelha divina do Olimpo.',
+    modalEyebrow: 'Degrau II — Ascensão',
+    modalTitle: 'Despertar dos SEMI-DEUSES',
+    blessing:
+      '“O sangue comum já ficou para trás. Sua presença ecoa nos templos, sua voz inspira respeito e os próprios deuses já reconhecem o seu valor em batalha.”',
+    ctaLabel: 'Clique pra ler',
     step: 'Degrau II — Ascensão',
   },
   {
+    id: 'tita',
     name: 'TITÃ',
     icon: '🏛️',
     color: 'var(--role-titan)',
     badge: 'Ápice do Panteão',
     description:
       'Lendas vivas do servidor que alcançaram o respeito supremo dos deuses e gravaram seu nome na história do Olimpo.',
+    modalEyebrow: 'Degrau III — Imortalidade',
+    modalTitle: 'Legado do TITÃ',
+    blessing:
+      '“Poucos mortais alcançam o topo sagrado. Como Titã, seu nome está cravado nas colunas do Olimpo — pilar inabalável de honra, lealdade e imortalidade.”',
+    ctaLabel: 'Clique pra ler',
     step: 'Degrau III — Imortalidade',
   },
 ];

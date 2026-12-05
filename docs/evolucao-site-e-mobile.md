@@ -35,12 +35,12 @@ Este documento registra a arquitetura front-end, as funcionalidades interativas 
 - **Reversibilidade imediata**: Caso deseje retornar às fagulhas clássicas de `effects.js`, basta remover ou comentar a linha `<script defer src="js/ambient-sprites.js"></script>` no `index.html`.
 - Em desktops (`(hover: hover) and (pointer: fine)`), o movimento do mouse projeta uma aura radial sutil e reage levemente nos elementos próximos; em telas móveis (`< 768px`), a contagem reduz para `10` elementos simultâneos mantendo 60fps sem poluir a leitura.
 
-### 2.3. Conselho Supremo Interativo (Mensagem Flutuante de Bênção)
-- Os cards de **ZEUS O SUPREMO**, **HERA A RAINHA** e **HADES O SOBERANO** exibem a indicação `Clique pra bênção`.
-- Ao clicar ou pressionar `Enter`/`Espaço` em qualquer divindade:
-  - Destaca o card com a cor oficial do cargo;
-  - Abre a janela flutuante centralizada (`#blessing-modal`) estilizada com a cor da divindade (`--oracle-accent`), sem emitir som nem piscar a tela;
-  - Permite ler tranquilamente a bênção exclusiva e fechar pelo botão **Fechar**, pelo ícone `✕`, clicando fora do card ou pressionando `Esc`.
+### 2.3. Panteão e Trilha de Ascensão Interativos (Mensagens Flutuantes)
+- Os cards do **Conselho Supremo** (**ZEUS O SUPREMO**, **HERA A RAINHA**, **HADES O SOBERANO**) exibem `Clique pra bênção`, e os cards da **Trilha de Ascensão dos Guerreiros** (**ESPARTANOS**, **SEMI-DEUSES**, **TITÃ**) exibem `Clique pra ler`.
+- Ao clicar ou pressionar `Enter`/`Espaço` em qualquer um dos 6 cargos:
+  - Destaca o card selecionado com a cor oficial do cargo;
+  - Abre a janela flutuante centralizada (`#blessing-modal`) estilizada com a cor específica do cargo (`--oracle-accent`), ajustando automaticamente o selo superior (`Bênção Divina` ou `Degrau I/II/III`), o título e a citação épica, sem emitir som nem piscar a tela;
+  - Permite ler tranquilamente a mensagem e fechar pelo botão **Fechar**, pelo ícone `✕`, clicando fora do card ou pressionando `Esc`.
 
 ### 2.4. Banner Open Graph (`1200×630`)
 - Arte dedicada salva em `assets/img/og-banner.jpg` (`1200×630`), garantindo pré-visualização *widescreen* nítida e sem cortes ao compartilhar `https://olimpodc.github.io/` no Discord, WhatsApp e redes sociais.
