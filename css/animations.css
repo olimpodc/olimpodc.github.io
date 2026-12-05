@@ -54,6 +54,43 @@
   transform: translateY(0);
 }
 
+/* Flash de relâmpago sincronizado com trovão */
+.lightning-flash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 28%,
+    rgba(255, 240, 180, 0.55) 0%,
+    rgba(245, 184, 46, 0.22) 38%,
+    transparent 74%
+  );
+  mix-blend-mode: screen;
+}
+
+[data-domain="hades"] .lightning-flash {
+  background: radial-gradient(
+    circle at 50% 28%,
+    rgba(225, 200, 255, 0.55) 0%,
+    rgba(155, 109, 255, 0.24) 38%,
+    transparent 74%
+  );
+}
+
+.lightning-flash.is-striking {
+  animation: olympusFlash 0.65s ease-out forwards;
+}
+
+@keyframes olympusFlash {
+  0% { opacity: 0; }
+  12% { opacity: 0.95; }
+  26% { opacity: 0.2; }
+  40% { opacity: 0.78; }
+  100% { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

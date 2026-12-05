@@ -190,8 +190,28 @@
     requestAnimationFrame(tick);
   }
 
+  function triggerLightningFlash() {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    let overlay = document.getElementById('lightning-flash');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.id = 'lightning-flash';
+      overlay.className = 'lightning-flash';
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(overlay);
+    }
+
+    overlay.classList.remove('is-striking');
+    // Força reflow para reiniciar a animação em cliques consecutivos
+    void overlay.offsetWidth;
+    overlay.classList.add('is-striking');
+  }
+
   window.Olimpo.playThunder = playThunder;
   window.Olimpo.playChime = playChime;
+  window.Olimpo.triggerLightningFlash = triggerLightningFlash;
   window.Olimpo.isSoundEnabled = isSoundEnabled;
   window.Olimpo.setSoundEnabled = setSoundEnabled;
 

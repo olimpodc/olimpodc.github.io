@@ -84,7 +84,7 @@
       const avatar = document.createElement('img');
       avatar.className = 'member-avatar';
       const isHades = document.documentElement.getAttribute('data-domain') === 'hades';
-      avatar.src = member.avatar_url || (isHades ? 'assets/img/brasao-hades.jpg' : 'assets/img/brasao-olimpo.jpg');
+      avatar.src = member.avatar_url || (isHades ? 'assets/img/brasao-hades.jpg' : 'assets/img/brasao-zeus.jpg');
       avatar.alt = member.username || 'Guerreiro';
       avatar.loading = 'lazy';
 

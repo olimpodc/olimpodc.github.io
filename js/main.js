@@ -12,6 +12,7 @@
     initEffects,
     playThunder,
     playChime,
+    triggerLightningFlash,
     isSoundEnabled,
     setSoundEnabled,
   } = window.Olimpo;
@@ -121,8 +122,8 @@
       ? 'Monte Olimpo 🔱 — Domínio de Hades'
       : 'Monte Olimpo ⚡ — Servidor Oficial no Discord';
 
-    const crestSrc = isHades ? 'assets/img/brasao-hades.jpg' : 'assets/img/brasao-olimpo.jpg';
-    const crestAlt = isHades ? 'Brasão Hades — Monte Olimpo' : 'Brasão Oficial do Monte Olimpo';
+    const crestSrc = isHades ? 'assets/img/brasao-hades.jpg' : 'assets/img/brasao-zeus.jpg';
+    const crestAlt = isHades ? 'Brasão Hades — Monte Olimpo' : 'Brasão Zeus — Monte Olimpo';
     document.querySelectorAll('[data-crest-image]').forEach((img) => {
       img.setAttribute('src', crestSrc);
       img.setAttribute('alt', crestAlt);
@@ -167,6 +168,7 @@
           /* Ignora indisponibilidade de storage */
         }
         applyDomain(next);
+        if (triggerLightningFlash) triggerLightningFlash();
         if (playChime) playChime();
         showToast(next === 'hades' ? '🔱 Domínio de Hades ativado!' : '⚡ Domínio de Zeus restaurado!');
       });
@@ -304,6 +306,7 @@
           } catch {
             /* Ignora indisponibilidade de storage */
           }
+          if (triggerLightningFlash) triggerLightningFlash();
           if (playThunder) playThunder();
           showToast('⚔️ Honra, Glória e Lealdade! Bem-vindo aos Espartanos.');
         }
