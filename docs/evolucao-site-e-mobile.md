@@ -32,11 +32,12 @@ Este documento registra a arquitetura front-end, as funcionalidades interativas 
 - Em desktops (`(hover: hover) and (pointer: fine)`), o movimento do mouse projeta uma aura radial sutil e atrai levemente as partículas próximas.
 - Em telas móveis (`< 768px` ou *touch*), a quantidade de partículas é reduzida automaticamente e a aura de cursor fica desativada para preservar fluidez de 60fps e evitar artefatos visuais fixos após o toque.
 
-### 2.3. Conselho Supremo Interativo (Oráculo dos Deuses)
-- Clicar ou pressionar `Enter`/`Espaço` nos cards de **ZEUS O SUPREMO**, **HERA A RAINHA** ou **HADES O SOBERANO**:
+### 2.3. Conselho Supremo Interativo (Mensagem Flutuante de Bênção)
+- Os cards de **ZEUS O SUPREMO**, **HERA A RAINHA** e **HADES O SOBERANO** exibem a indicação `Clique pra bênção`.
+- Ao clicar ou pressionar `Enter`/`Espaço` em qualquer divindade:
   - Destaca o card com a cor oficial do cargo;
-  - Atualiza o painel `#deity-oracle` com animação suave (`fadeUp`) exibindo a bênção exclusiva da divindade;
-  - Emite clarão luminoso na cor da divindade (`ouro`, `rosa imperial` ou `roxo`) e efeito sonoro correspondente (trovão para Zeus/Hades e acorde harmônico para Hera).
+  - Abre a janela flutuante centralizada (`#blessing-modal`) estilizada com a cor da divindade (`--oracle-accent`), sem emitir som nem piscar a tela;
+  - Permite ler tranquilamente a bênção exclusiva e fechar pelo botão **Fechar**, pelo ícone `✕`, clicando fora do card ou pressionando `Esc`.
 
 ### 2.4. Banner Open Graph (`1200×630`)
 - Arte dedicada salva em `assets/img/og-banner.jpg` (`1200×630`), garantindo pré-visualização *widescreen* nítida e sem cortes ao compartilhar `https://olimpodc.github.io/` no Discord, WhatsApp e redes sociais.

@@ -340,37 +340,120 @@
   transform: translateY(-4px);
 }
 
-.deity-oracle {
-  margin-top: 1.35rem;
-  padding: 1.35rem 1.6rem;
-  border-left: 4px solid var(--oracle-accent, var(--gold-400));
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  transition: border-color 0.3s ease, box-shadow 0.35s ease;
+/* Modal flutuante de Bênção dos Deuses */
+.blessing-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(5, 7, 12, 0.76);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
-.deity-oracle.is-refreshing {
-  animation: fadeUp 0.38s var(--ease-olympus);
+.blessing-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
-.deity-oracle-title {
+.blessing-dialog {
+  width: min(100%, 470px);
+  padding: 2rem 1.85rem 1.7rem;
+  text-align: center;
+  border-top: 3px solid var(--oracle-accent, var(--gold-400));
+  border-color: color-mix(in srgb, var(--oracle-accent, #f5b82e) 50%, transparent);
+  box-shadow: var(--shadow-card), 0 0 42px color-mix(in srgb, var(--oracle-accent, #f5b82e) 26%, transparent);
+  transform: translateY(16px) scale(0.96);
+  transition: transform 0.28s var(--ease-olympus);
+  position: relative;
+}
+
+.blessing-backdrop.is-open .blessing-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.blessing-close-icon {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-soft);
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.blessing-close-icon:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--oracle-accent, var(--gold-300));
+  color: var(--text-ivory);
+}
+
+.blessing-emblem {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 0.9rem;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 1.65rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--oracle-accent, var(--gold-400));
+  box-shadow: 0 0 24px color-mix(in srgb, var(--oracle-accent, #f5b82e) 28%, transparent);
+}
+
+.blessing-eyebrow {
+  display: block;
   font-family: var(--font-heading);
-  font-size: 0.92rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.blessing-title {
+  font-family: var(--font-heading);
+  font-size: 1.18rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--oracle-accent, var(--gold-300));
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.95rem;
 }
 
-.deity-oracle-quote {
-  font-size: 0.98rem;
+.blessing-quote {
+  font-size: 1.02rem;
   color: var(--text-ivory);
   font-style: italic;
-  line-height: 1.6;
+  line-height: 1.7;
+  margin-bottom: 1.45rem;
+}
+
+.blessing-close-btn {
+  min-width: 140px;
+  border-color: color-mix(in srgb, var(--oracle-accent, #f5b82e) 55%, transparent);
+  color: var(--text-ivory);
+}
+
+.blessing-close-btn:hover {
+  border-color: var(--oracle-accent, var(--gold-300));
+  background: color-mix(in srgb, var(--oracle-accent, #f5b82e) 16%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--oracle-accent, #f5b82e) 26%, transparent);
 }
 
 /* ---------- Decretos do Monte Olimpo ---------- */
@@ -889,12 +972,21 @@
     font-size: 1.06rem;
   }
 
-  .deity-oracle {
-    padding: 1.15rem 1.2rem;
+  .blessing-dialog {
+    padding: 1.65rem 1.25rem 1.35rem;
   }
 
-  .deity-oracle-quote {
-    font-size: 0.92rem;
+  .blessing-title {
+    font-size: 1.04rem;
+  }
+
+  .blessing-quote {
+    font-size: 0.94rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .blessing-close-btn {
+    width: 100%;
   }
 
   .decree-card {

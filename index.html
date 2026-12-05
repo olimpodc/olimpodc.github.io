@@ -147,14 +147,6 @@
         <div class="pantheon-block reveal">
           <h3 class="pantheon-label">⚡ Conselho Supremo do Olimpo</h3>
           <div class="roles-grid" id="sovereign-grid"></div>
-          <div class="marble-card deity-oracle" id="deity-oracle" aria-live="polite">
-            <div>
-              <div class="deity-oracle-title" id="deity-oracle-title">⚡ Bênção de ZEUS O SUPREMO</div>
-              <p class="deity-oracle-quote" id="deity-oracle-quote">
-                “Ergam suas armas sob o meu trovão. Aquele que caminha com honra e respeito jamais temerá a fúria dos céus.”
-              </p>
-            </div>
-          </div>
         </div>
 
         <div class="pantheon-block reveal">
@@ -294,6 +286,28 @@
   <button type="button" class="back-to-top" id="back-to-top" aria-label="Voltar ao topo" title="Voltar ao topo">
     ↑
   </button>
+
+  <div
+    class="blessing-backdrop"
+    id="blessing-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="blessing-modal-title"
+    aria-hidden="true"
+  >
+    <div class="marble-card blessing-dialog">
+      <button type="button" class="blessing-close-icon" data-close-blessing aria-label="Fechar mensagem">
+        ✕
+      </button>
+      <div class="blessing-emblem" id="blessing-modal-icon" aria-hidden="true">⚡</div>
+      <span class="blessing-eyebrow">Bênção Divina</span>
+      <h3 class="blessing-title" id="blessing-modal-title">ZEUS O SUPREMO</h3>
+      <p class="blessing-quote" id="blessing-modal-quote"></p>
+      <button type="button" class="btn btn-outline btn-sm blessing-close-btn" data-close-blessing>
+        Fechar
+      </button>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

@@ -245,7 +245,7 @@
 
     const step = document.createElement('div');
     step.className = 'role-step';
-    step.textContent = isInteractive ? `${role.step} • Clique para ouvir` : role.step;
+    step.textContent = isInteractive ? `${role.step} • Clique pra bênção` : role.step;
 
     card.append(top, name, desc, step);
     return card;
@@ -254,58 +254,81 @@
   function renderPantheon() {
     const sovereignGrid = document.getElementById('sovereign-grid');
     const ascensionGrid = document.getElementById('ascension-grid');
-    const oracleEl = document.getElementById('deity-oracle');
-    const oracleTitle = document.getElementById('deity-oracle-title');
-    const oracleQuote = document.getElementById('deity-oracle-quote');
+    const modalEl = document.getElementById('blessing-modal');
+    const modalIcon = document.getElementById('blessing-modal-icon');
+    const modalTitle = document.getElementById('blessing-modal-title');
+    const modalQuote = document.getElementById('blessing-modal-quote');
 
     if (sovereignGrid) {
       const sovereignCards = [];
+      let lastTriggerCard = null;
 
-      const selectDeity = (role, activeCard, withEffects = true) => {
+      const closeBlessingModal = () => {
+        if (!modalEl || !modalEl.classList.contains('is-open')) return;
+        modalEl.classList.remove('is-open');
+        modalEl.setAttribute('aria-hidden', 'true');
+        sovereignCards.forEach((c) => {
+          c.classList.remove('is-selected');
+          c.setAttribute('aria-pressed', 'false');
+        });
+        if (lastTriggerCard) {
+          lastTriggerCard.focus();
+          lastTriggerCard = null;
+        }
+      };
+
+      const openBlessingModal = (role, activeCard) => {
+        lastTriggerCard = activeCard;
         sovereignCards.forEach((c) => {
           const isMatch = c === activeCard;
           c.classList.toggle('is-selected', isMatch);
           c.setAttribute('aria-pressed', String(isMatch));
         });
 
-        if (oracleEl && oracleTitle && oracleQuote) {
-          oracleEl.style.setProperty('--oracle-accent', role.color);
-          oracleTitle.textContent = `${role.icon} Bênção de ${role.name}`;
-          oracleQuote.textContent = role.blessing || role.description;
-          if (withEffects) {
-            oracleEl.classList.remove('is-refreshing');
-            void oracleEl.offsetWidth;
-            oracleEl.classList.add('is-refreshing');
-          }
-        }
+        if (modalEl && modalIcon && modalTitle && modalQuote) {
+          modalEl.style.setProperty('--oracle-accent', role.color);
+          modalIcon.textContent = role.icon;
+          modalTitle.textContent = `Bênção de ${role.name}`;
+          modalQuote.textContent = role.blessing || role.description;
+          modalEl.classList.add('is-open');
+          modalEl.setAttribute('aria-hidden', 'false');
 
-        if (withEffects) {
-          if (triggerLightningFlash) triggerLightningFlash(role.id);
-          if (role.id === 'zeus' || role.id === 'hades') {
-            if (playThunder) playThunder();
-          } else if (playChime) {
-            playChime();
-          }
+          const primaryCloseBtn = modalEl.querySelector('.blessing-close-btn');
+          if (primaryCloseBtn) primaryCloseBtn.focus();
         }
       };
 
-      SOVEREIGN_ROLES.forEach((role, index) => {
+      if (modalEl) {
+        modalEl.querySelectorAll('[data-close-blessing]').forEach((btn) => {
+          btn.addEventListener('click', closeBlessingModal);
+        });
+
+        modalEl.addEventListener('click', (event) => {
+          if (event.target === modalEl) {
+            closeBlessingModal();
+          }
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && modalEl.classList.contains('is-open')) {
+            closeBlessingModal();
+          }
+        });
+      }
+
+      SOVEREIGN_ROLES.forEach((role) => {
         const card = createRoleCard(role, true);
         sovereignCards.push(card);
 
-        card.addEventListener('click', () => selectDeity(role, card, true));
+        card.addEventListener('click', () => openBlessingModal(role, card));
         card.addEventListener('keydown', (event) => {
           if (event.key === 'Enter' || event.key === ' ') {
             event.preventDefault();
-            selectDeity(role, card, true);
+            openBlessingModal(role, card);
           }
         });
 
         sovereignGrid.appendChild(card);
-
-        if (index === 0) {
-          selectDeity(role, card, false);
-        }
       });
     }
 
