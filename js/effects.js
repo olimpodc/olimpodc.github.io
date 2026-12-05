@@ -166,6 +166,10 @@
 
   window.Olimpo.initEffects = function initEffects() {
     initScrollReveal();
-    initEmbersCanvas();
+    if (window.Olimpo.AMBIENT_SPRITES_ACTIVE && typeof window.Olimpo.initAmbientSprites === 'function') {
+      window.Olimpo.initAmbientSprites();
+    } else {
+      initEmbersCanvas();
+    }
   };
 })();

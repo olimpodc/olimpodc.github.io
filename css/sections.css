@@ -75,6 +75,14 @@
   filter: drop-shadow(0 2px 20px rgba(245, 184, 46, 0.42));
 }
 
+[data-domain="hades"] .navbar-brand .brand-title {
+  filter: drop-shadow(0 2px 14px rgba(155, 109, 255, 0.28));
+}
+
+[data-domain="hades"] .navbar-brand:hover .brand-title {
+  filter: drop-shadow(0 2px 20px rgba(155, 109, 255, 0.48));
+}
+
 .brand-title {
   white-space: nowrap;
   overflow: hidden;
