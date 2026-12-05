@@ -43,7 +43,7 @@ Este documento registra a arquitetura front-end, as funcionalidades interativas 
   - Permite ler tranquilamente a mensagem e fechar pelo botão **Fechar**, pelo ícone `✕`, clicando fora do card ou pressionando `Esc`.
 
 ### 2.4. Banner Open Graph (`1200×630`)
-- Arte dedicada salva em `assets/img/og-banner.jpg` (`1200×630`), garantindo pré-visualização *widescreen* nítida e sem cortes ao compartilhar `https://olimpodc.github.io/` no Discord, WhatsApp e redes sociais.
+- Arte dedicada salva em `assets/img/og-card.jpg` (`1200×630`, < 180 KB) com tags Open Graph completas (`og:title`, `og:description`, `og:type`, `og:url`, `og:image`, `og:image:secure_url`, `og:image:type`, `og:image:width`, `og:image:height`, `og:image:alt` e `og:locale`) posicionadas em linha única no topo do `<head>` antes da CSP, garantindo card grande de capa sem cortes no WhatsApp e no Discord.
 
 ---
 
