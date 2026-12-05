@@ -167,6 +167,29 @@ select {
   outline-offset: 3px;
 }
 
+/* Link de salto para navegação por teclado e leitores de tela (WCAG 2.4.1) */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1000;
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--gold-400);
+  color: #161005;
+  font-family: var(--font-heading);
+  font-size: 0.84rem;
+  font-weight: 800;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

@@ -4,12 +4,13 @@ Site estático oficial do servidor **Monte Olimpo ⚡** no Discord, construído 
 
 ## Estrutura do Projeto
 
-- `index.html` — Página principal com Hero, Panteão & Ascensão, Decretos do Monte Olimpo e Arena Ao Vivo.
+- `index.html` — Página principal com Hero, Panteão & Ascensão, Decretos do Monte Olimpo, Arena Ao Vivo e modais de Bênção e Privacidade/Termos.
+- `404.html`, `robots.txt` e `sitemap.xml` — Página de erro personalizada e arquivos técnicos de indexação SEO.
 - `css/` — Estilos modulares (`tokens.css`, `base.css`, `components.css`, `sections.css`, `animations.css`) com alternância de tema Zeus ⚡ / Hades 🔱.
-- `js/` — Lógica modular no namespace `window.Olimpo` (`lore-data.js`, `discord-api.js`, `effects.js`, `main.js`).
+- `js/` — Lógica modular no namespace `window.Olimpo` (`lore-data.js`, `discord-api.js`, `effects.js`, `ambient-sprites.js`, `main.js`).
 - `assets/` — Brasões Zeus e Hades (`img/brasao-zeus.jpg`, `img/brasao-hades.jpg`), banner social Open Graph (`img/og-banner.jpg` em `1200×630`), favicons e padrão grego (`svg/`).
-- `docs/` — Documentação técnica das funcionalidades e responsividade (`docs/evolucao-site-e-mobile.md`).
-- `.nojekyll` — Garante que o GitHub Pages publique todos os arquivos estáticos diretamente.
+- `docs/` — Documentação técnica das funcionalidades (`docs/evolucao-site-e-mobile.md`) e relatório pré-publicação (`docs/checklist-publicacao-e-conformidade.md`).
+- `.nojekyll` e `.gitignore` — Publicação limpa no GitHub Pages e proteção contra versionamento de arquivos sensíveis/temporários.
 
 ## Integrações Discord Configuradas
 

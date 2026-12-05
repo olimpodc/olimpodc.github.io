@@ -149,3 +149,50 @@ window.Olimpo.OLYMPUS_DECREES = [
     text: 'Ajude a manter o Olimpo um ambiente amigável, divertido e acolhedor.',
   },
 ];
+
+window.Olimpo.LEGAL_DOCUMENTS = {
+  privacidade: {
+    eyebrow: 'Lei Geral de Proteção de Dados (Lei nº 13.709/2018)',
+    title: 'Aviso de Privacidade & LGPD',
+    sections: [
+      {
+        heading: '1. Natureza Estática e Minimização de Dados',
+        body: 'Esta página é uma vitrine institucional estática da comunidade recreativa Monte Olimpo. Não realizamos cadastro, login, coleta de formulários, venda de produtos nem rastreamento publicitário ou analytics próprios.',
+      },
+      {
+        heading: '2. Armazenamento Local Estritamente Funcional',
+        body: 'Utilizamos apenas o armazenamento local do seu próprio navegador (localStorage) para lembrar sua preferência visual de tema (Zeus ou Hades) e a marcação simbólica de leitura dos decretos. Esses valores nunca são enviados a servidores próprios e podem ser apagados a qualquer momento no botão abaixo.',
+      },
+      {
+        heading: '3. Serviços de Terceiros e Transferência Internacional',
+        body: 'Para funcionamento técnico, a página é hospedada no GitHub Pages (GitHub, Inc., EUA — que processa logs técnicos padrão de rede/TLS por segurança), carrega fontes do Google Fonts (Google LLC) e exibe o Widget Oficial do Discord (Discord Inc., EUA), que mostra apenas os membros online e canais públicos conforme as configurações de privacidade de cada conta no Discord.',
+      },
+      {
+        heading: '4. Direitos do Titular e Canal de Contato',
+        body: 'Para dúvidas, solicitações relacionadas à exibição no servidor ou exercício de direitos previstos na LGPD, entre em contato diretamente com o Conselho Supremo (Administração) dentro do servidor oficial Monte Olimpo no Discord (discord.gg/9cfdjsh7n3).',
+      },
+    ],
+  },
+  termos: {
+    eyebrow: 'Regras de Uso, Faixa Etária e Propriedade Intelectual',
+    title: 'Termos de Uso da Página',
+    sections: [
+      {
+        heading: '1. Finalidade Comunitária Sem Fins Comerciais',
+        body: 'O Monte Olimpo é uma comunidade recreativa e gratuita no Discord. Este site tem caráter exclusivamente informativo para apresentar a hierarquia, os 8 Decretos Sagrados e os convites oficiais.',
+      },
+      {
+        heading: '2. Convivência e Classificação Etária (ECA Digital)',
+        body: 'Ao ingressar no servidor do Discord ou grupo vinculado, o participante concorda em cumprir os Decretos do Monte Olimpo e os Termos de Serviço e Diretrizes da Comunidade do Discord, respeitando a idade mínima exigida pela plataforma e pela legislação brasileira vigente (incluindo a Lei nº 15.211/2025). O servidor não comercializa nem disponibiliza conteúdos proibidos a menores.',
+      },
+      {
+        heading: '3. Links Externos e Disponibilidade',
+        body: 'Os links externos direcionam apenas aos canais oficiais no Discord e no WhatsApp, sujeitos aos termos e políticas de privacidade de suas respectivas plataformas.',
+      },
+      {
+        heading: '4. Direitos Autorais e Licenças',
+        body: 'As identidades visuais e textos temáticos pertencem à comunidade Monte Olimpo. As famílias tipográficas Cinzel, Cinzel Decorative e Plus Jakarta Sans são utilizadas sob licença aberta SIL Open Font License 1.1 (Google Fonts). Discord e WhatsApp são marcas registradas de seus respectivos proprietários.',
+      },
+    ],
+  },
+};

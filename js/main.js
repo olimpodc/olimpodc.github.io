@@ -8,6 +8,7 @@
     SOVEREIGN_ROLES,
     ASCENSION_ROLES,
     OLYMPUS_DECREES,
+    LEGAL_DOCUMENTS,
     initDiscordWidget,
     initEffects,
     animateNumericElement,
@@ -227,6 +228,23 @@
     return card;
   }
 
+  function trapFocusInDialog(event, container) {
+    if (event.key !== 'Tab' || !container) return;
+    const focusables = Array.from(
+      container.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')
+    );
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
   function renderPantheon() {
     const sovereignGrid = document.getElementById('sovereign-grid');
     const ascensionGrid = document.getElementById('ascension-grid');
@@ -289,8 +307,11 @@
       });
 
       document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && modalEl.classList.contains('is-open')) {
+        if (!modalEl.classList.contains('is-open')) return;
+        if (event.key === 'Escape') {
           closeBlessingModal();
+        } else {
+          trapFocusInDialog(event, modalEl);
         }
       });
     }
@@ -329,6 +350,8 @@
       const card = document.createElement('article');
       card.className = 'marble-card decree-card';
       card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-pressed', 'false');
 
       const icon = document.createElement('div');
       icon.className = 'decree-icon';
@@ -352,7 +375,8 @@
       card.append(icon, content);
 
       const toggleHighlight = () => {
-        card.classList.toggle('is-highlighted');
+        const isHighlighted = card.classList.toggle('is-highlighted');
+        card.setAttribute('aria-pressed', String(isHighlighted));
       };
 
       card.addEventListener('click', toggleHighlight);
@@ -420,6 +444,96 @@
     });
   }
 
+  function initLegalModal() {
+    const modalEl = document.getElementById('legal-modal');
+    const eyebrowEl = document.getElementById('legal-modal-eyebrow');
+    const titleEl = document.getElementById('legal-modal-title');
+    const bodyEl = document.getElementById('legal-modal-body');
+    const clearBtn = document.getElementById('clear-local-prefs-btn');
+    if (!modalEl || !titleEl || !bodyEl || !LEGAL_DOCUMENTS) return;
+
+    let lastTrigger = null;
+
+    const closeLegalModal = () => {
+      if (!modalEl.classList.contains('is-open')) return;
+      modalEl.classList.remove('is-open');
+      modalEl.setAttribute('aria-hidden', 'true');
+      if (lastTrigger) {
+        lastTrigger.focus();
+        lastTrigger = null;
+      }
+    };
+
+    const openLegalModal = (docKey, triggerEl) => {
+      const doc = LEGAL_DOCUMENTS[docKey];
+      if (!doc) return;
+      lastTrigger = triggerEl || null;
+
+      if (eyebrowEl) eyebrowEl.textContent = doc.eyebrow;
+      titleEl.textContent = doc.title;
+      bodyEl.innerHTML = '';
+
+      doc.sections.forEach((sec) => {
+        const block = document.createElement('div');
+        const h4 = document.createElement('h4');
+        h4.className = 'legal-section-title';
+        h4.textContent = sec.heading;
+        const p = document.createElement('p');
+        p.textContent = sec.body;
+        block.append(h4, p);
+        bodyEl.appendChild(block);
+      });
+
+      modalEl.classList.add('is-open');
+      modalEl.setAttribute('aria-hidden', 'false');
+      bodyEl.scrollTop = 0;
+
+      const closeBtn = modalEl.querySelector('[data-close-legal].btn');
+      if (closeBtn) closeBtn.focus();
+    };
+
+    document.querySelectorAll('[data-open-legal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openLegalModal(btn.getAttribute('data-open-legal'), btn);
+      });
+    });
+
+    modalEl.querySelectorAll('[data-close-legal]').forEach((btn) => {
+      btn.addEventListener('click', closeLegalModal);
+    });
+
+    modalEl.addEventListener('click', (event) => {
+      if (event.target === modalEl) closeLegalModal();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (!modalEl.classList.contains('is-open')) return;
+      if (event.key === 'Escape') {
+        closeLegalModal();
+      } else {
+        trapFocusInDialog(event, modalEl);
+      }
+    });
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(DOMAIN_KEY);
+          localStorage.removeItem(OATH_KEY);
+        } catch {
+          /* Ignora indisponibilidade de storage */
+        }
+        applyDomain('zeus');
+        const oathBtn = document.getElementById('swear-oath-btn');
+        const oathMessage = document.getElementById('oath-confirmed');
+        if (oathBtn) oathBtn.textContent = '⚔️ Aceitar os Decretos de Zeus';
+        if (oathMessage) oathMessage.classList.remove('is-visible');
+        closeLegalModal();
+        showToast('✅ Preferências locais apagadas deste navegador.');
+      });
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initDomain();
     initNavbar();
@@ -427,6 +541,7 @@
     initHeroCounters();
     renderPantheon();
     initDecreesActions();
+    initLegalModal();
     initDiscordWidget();
     initEffects();
   });

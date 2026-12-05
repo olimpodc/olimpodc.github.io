@@ -1,0 +1,17 @@
+# Segredos e variáveis de ambiente (nunca versionar)
+.env
+.env.*
+*.pem
+*.key
+
+# Sistema Operacional e Editores
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Dependências ou artefatos locais eventuais
+node_modules/
+dist/
+*.log

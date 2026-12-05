@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://olimpodc.github.io/sitemap.xml

@@ -8,6 +8,10 @@
   <meta name="description"
     content="🏛 Bem-vindo ao Monte Olimpo, lar dos deuses e heróis lendários. Ascenda de Espartano a Titã e prove seu valor entre os maiores do panteão. ⚡ Respeito • 🛡 Honra • 👑 Glória">
   <meta name="theme-color" content="#F5B82E">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.discordapp.com https://*.discordapp.net https://*.discord.com; connect-src 'self' https://discord.com https://discordapp.com; frame-src https://discord.com https://*.discord.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <link rel="canonical" href="https://olimpodc.github.io/">
 
   <!-- Open Graph para preview rico quando compartilhado no Discord -->
   <meta property="og:type" content="website">
@@ -39,6 +43,7 @@
 </head>
 
 <body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
   <canvas id="olympus-canvas" aria-hidden="true"></canvas>
 
   <!-- ==================== NAVBAR ==================== -->
@@ -83,14 +88,14 @@
     </div>
   </header>
 
-  <main>
+  <main id="conteudo-principal">
     <!-- ==================== HERO ==================== -->
     <section class="hero" id="inicio">
       <div class="container">
         <div class="hero-emblem-wrap reveal">
           <div class="hero-emblem-ring" aria-hidden="true"></div>
           <img src="assets/img/brasao-zeus.jpg" alt="Brasão Oficial do Monte Olimpo" class="hero-emblem"
-            data-crest-image>
+            width="198" height="198" fetchpriority="high" decoding="async" data-crest-image>
         </div>
 
         <span class="section-eyebrow reveal">🏛️ Panteão Oficial no Discord</span>
@@ -261,7 +266,7 @@
           <div class="marble-card widget-frame-card reveal">
             <div class="widget-frame-shell">
               <iframe src="https://discord.com/widget?id=758513522216534046&theme=dark" width="350" height="500"
-                allowtransparency="true" frameborder="0" title="Widget oficial do Discord Monte Olimpo"
+                loading="lazy" title="Widget oficial do Discord Monte Olimpo"
                 sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts">
               </iframe>
             </div>
@@ -275,22 +280,32 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div class="brand">
-        <img src="assets/img/brasao-zeus.jpg" alt="Monte Olimpo" class="brand-emblem" data-crest-image>
+        <img src="assets/img/brasao-zeus.jpg" alt="Brasão Monte Olimpo" class="brand-emblem" width="44" height="44"
+          loading="lazy" decoding="async" data-crest-image>
         <span>MONTE OLIMPO <span data-brand-symbol>⚡</span></span>
       </div>
       <p class="footer-motto">⚡ Respeito • 🛡 Honra • 👑 Glória • ⚜️ Imortalidade</p>
       <p class="footer-copy">
         Comunidade oficial no Discord • Convite direto:
         <a href="https://discord.gg/9cfdjsh7n3" target="_blank" rel="noopener noreferrer" data-discord-invite
-          style="color: var(--gold-300); text-decoration: underline;">
+          class="footer-link-gold">
           discord.gg/9cfdjsh7n3
         </a>
         • Grupo WhatsApp:
         <a href="https://chat.whatsapp.com/Ez5RgbILWZA9J4gGfzuOxn" target="_blank" rel="noopener noreferrer"
-          data-whatsapp-invite style="color: #9bf0bd; text-decoration: underline;">
+          data-whatsapp-invite class="footer-link-whatsapp">
           Entrar no Grupo
         </a>
       </p>
+      <div class="footer-legal" aria-label="Informações legais e privacidade">
+        <button type="button" class="footer-legal-btn" data-open-legal="privacidade">
+          Privacidade &amp; LGPD
+        </button>
+        <span aria-hidden="true">•</span>
+        <button type="button" class="footer-legal-btn" data-open-legal="termos">
+          Termos de Uso
+        </button>
+      </div>
     </div>
   </footer>
 
@@ -311,6 +326,26 @@
       <button type="button" class="btn btn-outline btn-sm blessing-close-btn" data-close-blessing>
         Fechar
       </button>
+    </div>
+  </div>
+
+  <div class="blessing-backdrop" id="legal-modal" role="dialog" aria-modal="true"
+    aria-labelledby="legal-modal-title" aria-hidden="true">
+    <div class="marble-card blessing-dialog legal-dialog">
+      <button type="button" class="blessing-close-icon" data-close-legal aria-label="Fechar aviso legal">
+        ✕
+      </button>
+      <span class="blessing-eyebrow" id="legal-modal-eyebrow">Transparência &amp; Conformidade</span>
+      <h3 class="blessing-title" id="legal-modal-title">Privacidade &amp; LGPD</h3>
+      <div class="legal-body" id="legal-modal-body"></div>
+      <div class="legal-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="clear-local-prefs-btn">
+          Limpar preferências locais
+        </button>
+        <button type="button" class="btn btn-gold btn-sm" data-close-legal>
+          Entendi e Fechar
+        </button>
+      </div>
     </div>
   </div>
 

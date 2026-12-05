@@ -5,10 +5,45 @@
 (() => {
   window.Olimpo = window.Olimpo || {};
 
+  let isFetching = false;
+
+  function isSafeDiscordInvite(rawUrl) {
+    if (typeof rawUrl !== 'string' || !rawUrl) return false;
+    try {
+      const parsed = new URL(rawUrl);
+      if (parsed.protocol !== 'https:') return false;
+      return ['discord.gg', 'www.discord.gg', 'discord.com', 'discordapp.com'].includes(
+        parsed.hostname.toLowerCase()
+      );
+    } catch {
+      return false;
+    }
+  }
+
+  function isSafeDiscordImage(rawUrl) {
+    if (typeof rawUrl !== 'string' || !rawUrl) return false;
+    try {
+      const parsed = new URL(rawUrl);
+      if (parsed.protocol !== 'https:') return false;
+      const host = parsed.hostname.toLowerCase();
+      return (
+        host.endsWith('.discordapp.com') ||
+        host.endsWith('.discordapp.net') ||
+        host.endsWith('.discord.com')
+      );
+    } catch {
+      return false;
+    }
+  }
+
   function updateInviteLinks(inviteUrl) {
+    const fallback = window.Olimpo.SERVER_CONFIG
+      ? window.Olimpo.SERVER_CONFIG.fallbackInvite
+      : 'https://discord.gg/9cfdjsh7n3';
+    const safeUrl = isSafeDiscordInvite(inviteUrl) ? inviteUrl : fallback;
     const links = document.querySelectorAll('[data-discord-invite]');
     links.forEach((link) => {
-      link.setAttribute('href', inviteUrl);
+      link.setAttribute('href', safeUrl);
     });
   }
 
@@ -134,9 +169,17 @@
 
       const avatar = document.createElement('img');
       avatar.className = 'member-avatar';
+      avatar.width = 34;
+      avatar.height = 34;
+      avatar.decoding = 'async';
       const isHades = document.documentElement.getAttribute('data-domain') === 'hades';
-      avatar.src = member.avatar_url || (isHades ? 'assets/img/brasao-hades.jpg' : 'assets/img/brasao-zeus.jpg');
-      avatar.alt = member.username || 'Guerreiro';
+      const fallbackCrest = isHades ? 'assets/img/brasao-hades.jpg' : 'assets/img/brasao-zeus.jpg';
+      avatar.src = isSafeDiscordImage(member.avatar_url) ? member.avatar_url : fallbackCrest;
+      avatar.onerror = () => {
+        avatar.onerror = null;
+        avatar.src = fallbackCrest;
+      };
+      avatar.alt = member.username ? `Avatar de ${member.username}` : 'Avatar de guerreiro';
       avatar.loading = 'lazy';
 
       const status = document.createElement('span');
@@ -167,6 +210,8 @@
   }
 
   async function fetchWidgetData() {
+    if (isFetching) return;
+    isFetching = true;
     const config = window.Olimpo.SERVER_CONFIG;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 8000);
@@ -241,6 +286,7 @@
       }
     } finally {
       clearTimeout(timeout);
+      isFetching = false;
     }
   }
 
